@@ -136,8 +136,13 @@ function injectFooter() {
     </div>`;
 }
 
-/* Subtle reveal-on-scroll */
+/* Reveal fallback for pages without the GSAP enhancement. When the motion
+   layer is active it owns reveal timing, including dynamically filtered cards. */
 function observeReveal() {
+  if (window.SiteAnim && window.SiteAnim.active) {
+    window.SiteAnim.refresh();
+    return;
+  }
   const els = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
   const io = new IntersectionObserver((entries) => {

@@ -136,4 +136,7 @@
     try { localStorage.removeItem("osagie-config"); } catch (e) {}
     location.reload();
   });
+
+  if (window.SiteAnim) window.SiteAnim.init();
+  else observeReveal();
 })();

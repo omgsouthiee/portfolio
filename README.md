@@ -4,6 +4,7 @@ A complete, static, high-performance portfolio site for **Osagie Peter Uduebor**
 multidisciplinary product builder, web developer, and technology researcher.
 
 - **Stack:** Plain HTML + CSS + vanilla JS (no build step, fast, easy to maintain).
+- **Motion:** locally vendored GSAP + ScrollTrigger + Lenis, with reduced-motion and no-GSAP fallbacks. See `THIRD_PARTY_NOTICES.md` for licenses.
 - **Data-driven:** projects, research, scholarships, and skills live in `public/assets/js/data/`.
 - **Admin panel:** `admin.html` lets you edit your name, profile picture, bio, and links.
   Edits persist via a Netlify serverless function + Netlify Blobs (free, no database).

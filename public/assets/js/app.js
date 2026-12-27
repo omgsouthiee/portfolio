@@ -14,7 +14,7 @@ function statusLegend() {
 }
 
 function projectCard(p) {
-  return `<a class="card project-card reveal" href="project.html?slug=${encodeURIComponent(p.slug)}">
+  return `<a class="card project-card reveal" data-tilt href="project.html?slug=${encodeURIComponent(p.slug)}">
     <div class="preview">${previewSVG(p)}</div>
     <div class="body">
       <div class="meta">${p.categories.map(catLabel).join(" · ")}</div>
@@ -49,25 +49,34 @@ function renderHome(c, cfg) {
             <a class="btn btn-ghost" href="contact.html">Contact</a>
           </div>
           <div class="tagline"><b>Building digital products.</b> Exploring technology. Turning ideas into systems.</div>
+          <a class="scroll-cue" href="#selected-work">Scroll to explore</a>
         </div>
-        <div class="reveal" style="text-align:center">
-          <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile" style="width:220px;height:220px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);margin:0 auto">
+        <div class="reveal portrait" style="text-align:center">
+          <div class="portrait-frame" data-parallax="-6">
+            <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile" style="width:220px;height:220px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);margin:0 auto">
+          </div>
         </div>
       </div>
     </section>
+
+    <div class="marquee" aria-label="Disciplines represented">
+      <div class="marquee-track">
+        ${[...cats, ...cats].map(cat => `<span>${esc(cat.label)}</span>`).join("")}
+      </div>
+    </div>
 
     <section style="padding-top:0">
       <div class="wrap">
         <div class="stat-row reveal">
-          <div class="stat"><div class="n">${cats.length}</div><div class="l">Disciplines represented</div></div>
-          <div class="stat"><div class="n">${projects.length}</div><div class="l">Documented projects</div></div>
-          <div class="stat"><div class="n">${inProgress}</div><div class="l">Actively in development</div></div>
-          <div class="stat"><div class="n">9</div><div class="l">Portfolio categories</div></div>
+          <div class="stat"><div class="n" data-count="${cats.length}">${cats.length}</div><div class="l">Disciplines represented</div></div>
+          <div class="stat"><div class="n" data-count="${projects.length}">${projects.length}</div><div class="l">Documented projects</div></div>
+          <div class="stat"><div class="n" data-count="${inProgress}">${inProgress}</div><div class="l">Actively in development</div></div>
+          <div class="stat"><div class="n" data-count="9">9</div><div class="l">Portfolio categories</div></div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="selected-work">
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="eyebrow">Selected work</div><h2>Flagship projects</h2></div>
@@ -485,5 +494,6 @@ function renderScholarship(c, cfg) {
     skills: renderSkills, contact: renderContact, "scholarship-tracker": renderScholarship
   };
   (renderers[page] || renderHome)(content, cfg);
-  observeReveal();
+  if (window.SiteAnim) window.SiteAnim.init();
+  else observeReveal();
 })();

@@ -100,7 +100,7 @@ window.PROJECTS = [
       "Validate AI-assisted features",
       "Privacy review and hardening"
     ],
-    links: { repo: "", live: "https://merit-olive.ververcel.app" },
+    links: { repo: "", live: "https://merit-olive.vercel.app" },
     tags: ["SaaS", "Privacy", "Feedback", "Next.js"]
   },
 
