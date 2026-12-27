@@ -1,0 +1,10 @@
+{
+  "name": "osagie-uduebor-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional portfolio for Osagie Peter Uduebor — multidisciplinary product builder. Static site + Netlify admin function.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  }
+}

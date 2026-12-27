@@ -1,0 +1,65 @@
+# OSAGIE UDUEBOR — Professional Portfolio
+
+A complete, static, high-performance portfolio site for **Osagie Peter Uduebor** —
+multidisciplinary product builder, web developer, and technology researcher.
+
+- **Stack:** Plain HTML + CSS + vanilla JS (no build step, fast, easy to maintain).
+- **Data-driven:** projects, research, scholarships, and skills live in `public/assets/js/data/`.
+- **Admin panel:** `admin.html` lets you edit your name, profile picture, bio, and links.
+  Edits persist via a Netlify serverless function + Netlify Blobs (free, no database).
+
+## Local preview
+
+```bash
+cd public
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+The admin panel works locally too: edits are saved to `localStorage` and merged on top
+of `config.json`. On Netlify, edits are saved to a Blob and shared across visitors.
+
+## Deploy to Netlify
+
+**Option A — Git (recommended):**
+1. Push this folder to a GitHub repository.
+2. In Netlify: *Add new site → Import from Git*, choose the repo.
+3. Build settings are read from `netlify.toml` automatically
+   (Publish directory: `public`, Functions directory: `netlify/functions`).
+4. Deploy.
+
+**Option B — Drag & drop:**
+1. Zip the `public/` folder.
+2. In Netlify: *Sites → Drag and drop your site folder*.
+   (Note: the admin save feature requires the function, so Option A is preferred.)
+
+## Secure the admin panel
+
+Set an environment variable in Netlify → Site settings → Environment variables:
+
+```
+ADMIN_TOKEN = a-long-random-secret-you-choose
+```
+
+Then open `https://your-site.netlify.app/admin.html`, enter that token, and edit.
+Change the default `change-me-please` token before publishing.
+
+## Editing content
+
+- **Site identity / profile:** use `admin.html`.
+- **Projects, research, scholarships, skills:** edit the files in
+  `public/assets/js/data/`. Each project uses a status of
+  `Completed`, `In progress`, `Planned`, or `Exploratory`.
+- **Global style:** `public/assets/css/styles.css` (accents, spacing, type scale).
+
+## Project status legend
+
+| Status | Meaning |
+|--------|---------|
+| Completed | Implemented and verified |
+| In progress | Actively being developed |
+| Planned | Defined but not yet implemented |
+| Exploratory | Researched without a commitment to build |
+
+No qualifications, clients, revenue, or opportunities are fabricated. Where evidence is
+unavailable, the status reflects that honestly.

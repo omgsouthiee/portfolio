@@ -1,0 +1,27 @@
+# Netlify configuration for the Osagie Uduebor portfolio
+# Deploy: connect this repository to Netlify, or drag the /public folder into a new site.
+
+[build]
+  # Static site — no build step required.
+  publish = "public"
+  command = "echo 'static site — no build step'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Pretty URLs and SPA-style fallback are not required (multi-page static site).
+[[redirects]]
+  from = "/api/config"
+  to = "/.netlify/functions/config"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-cache"

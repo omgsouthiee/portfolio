@@ -1,0 +1,19 @@
+{
+  "name": "Osagie Peter Uduebor",
+  "wordmark": "OSAGIE UDUEBOR",
+  "role": "Multidisciplinary Product Builder · Web Developer · Technology Researcher · Entrepreneur",
+  "tagline": "Building digital products. Exploring technology. Turning ideas into systems.",
+  "location": "Lagos, Nigeria",
+  "email": "hello@osagie.dev",
+  "bioShort": "I research, design, and develop digital products across web development, AI automation, SaaS, healthcare technology, and entrepreneurship — building systems that work beyond a demo.",
+  "bioLong": "I am an independent, multidisciplinary builder. My work spans website and full-stack development, software and AI automation, SaaS and digital products, open-source technology research, healthcare knowledge infrastructure, business development, game development, and international education intelligence. I research before reinventing, solve actual problems, and develop systems designed to operate beyond a demonstration.",
+  "socials": {
+    "github": "https://github.com/",
+    "x": "",
+    "linkedin": "",
+    "email": "mailto:hello@osagie.dev"
+  },
+  "profileImage": "assets/images/profile.svg",
+  "accent": "#2E5E4E",
+  "updatedAt": null
+}
