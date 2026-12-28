@@ -452,7 +452,7 @@ function buildMail(e) {
   e.preventDefault();
   const f = e.target;
   const cfg = window.__CFG || {};
-  const to = cfg.email || "hello@osagie.dev";
+  const to = cfg.email || "osagieuduebor6@gmail.com";
   const subj = encodeURIComponent("Portfolio enquiry from " + f.name.value);
   const body = encodeURIComponent(`Name: ${f.name.value}\nEmail: ${f.email.value}\n\n${f.msg.value}`);
   location.href = `mailto:${to}?subject=${subj}&body=${body}`;
