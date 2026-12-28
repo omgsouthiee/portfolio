@@ -8,8 +8,8 @@
 (function () {
   "use strict";
 
-  const BLUE = "77,163,255";
-  const WHITE = "245,245,245";
+  const PARTICLE = "255,255,255";
+  const WHITE = "255,255,255";
   const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   let reducedMotion = !!(motionQuery && motionQuery.matches);
   const fields = new Set();
@@ -120,15 +120,15 @@
       context.clearRect(0, 0, this.width, this.height);
 
       const glow = context.createRadialGradient(cx, cy, 0, cx, cy, minSize * 0.55);
-      glow.addColorStop(0, `rgba(${BLUE},0.12)`);
-      glow.addColorStop(1, `rgba(${BLUE},0)`);
+      glow.addColorStop(0, `rgba(${PARTICLE},0.12)`);
+      glow.addColorStop(1, `rgba(${PARTICLE},0)`);
       context.fillStyle = glow;
       context.fillRect(0, 0, this.width, this.height);
 
       // Fine orbital guides keep the field structured rather than noisy.
       context.beginPath();
       context.ellipse(cx, cy, minSize * 0.31, minSize * 0.23, 0, 0, Math.PI * 2);
-      context.strokeStyle = `rgba(${BLUE},0.18)`;
+      context.strokeStyle = `rgba(${PARTICLE},0.18)`;
       context.lineWidth = 1;
       context.stroke();
 
@@ -143,16 +143,16 @@
         context.beginPath();
         context.moveTo(previousX, previousY);
         context.lineTo(x, y);
-        context.strokeStyle = `rgba(${BLUE},${particle.alpha * 0.32})`;
+        context.strokeStyle = `rgba(${PARTICLE},${particle.alpha * 0.32})`;
         context.lineWidth = particle.size * 0.7;
         context.stroke();
         context.beginPath();
         context.arc(x, y, particle.size * 2.6, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${BLUE},${particle.alpha * 0.08})`;
+        context.fillStyle = `rgba(${PARTICLE},${particle.alpha * 0.08})`;
         context.fill();
         context.beginPath();
         context.arc(x, y, particle.size, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${BLUE},${particle.alpha})`;
+        context.fillStyle = `rgba(${PARTICLE},${particle.alpha})`;
         context.fill();
       });
 
@@ -162,7 +162,7 @@
         context.arc(cx, cy, coreRadius, 0, Math.PI * 2);
         context.fillStyle = "rgba(5,5,5,0.88)";
         context.fill();
-        context.strokeStyle = `rgba(${BLUE},0.72)`;
+        context.strokeStyle = `rgba(${PARTICLE},0.72)`;
         context.lineWidth = 1.2;
         context.stroke();
         context.textAlign = "center";
@@ -241,13 +241,13 @@
           context.beginPath();
           context.moveTo(particle.x, particle.y);
           context.lineTo(particle.x - particle.vx * 18, particle.y - particle.vy * 18);
-          context.strokeStyle = `rgba(${BLUE},${particle.alpha * 0.22})`;
+          context.strokeStyle = `rgba(${PARTICLE},${particle.alpha * 0.22})`;
           context.lineWidth = 0.7;
           context.stroke();
         }
         context.beginPath();
         context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        context.fillStyle = `rgba(${BLUE},${particle.alpha})`;
+        context.fillStyle = `rgba(${PARTICLE},${particle.alpha})`;
         context.fill();
       });
     };

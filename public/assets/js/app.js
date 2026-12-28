@@ -59,7 +59,7 @@ function renderHome(c, cfg) {
         <div class="hero-system reveal">
           <div class="visual-frame" data-parallax="-4">
             <div class="visual-topline"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
-            <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated blue particle map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
+            <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated monochrome particle map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
             <div class="visual-profile">
               <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile">
               <span>INDEPENDENT<br>BUILDER</span>
@@ -499,7 +499,7 @@ function renderScholarship(c, cfg) {
 (async function () {
   const cfg = await loadConfig();
   window.__CFG = cfg;
-  // The art direction is intentionally fixed to monochrome + blue.
+  // The art direction is intentionally fixed to monochrome.
   const page = document.body.getAttribute("data-page");
   injectHeader(page);
   injectFooter();

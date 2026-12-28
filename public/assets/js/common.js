@@ -1,9 +1,9 @@
 /* Shared helpers: config loading, header/footer, badges, stylized previews. */
 
 const CATEGORY_COLORS = {
-  web: "#4DA3FF", software: "#4DA3FF", ai: "#4DA3FF", saas: "#4DA3FF",
-  healthcare: "#4DA3FF", research: "#4DA3FF", entrepreneurship: "#4DA3FF",
-  gaming: "#4DA3FF", edtech: "#4DA3FF"
+  web: "#FFFFFF", software: "#FFFFFF", ai: "#FFFFFF", saas: "#FFFFFF",
+  healthcare: "#FFFFFF", research: "#FFFFFF", entrepreneurship: "#FFFFFF",
+  gaming: "#FFFFFF", edtech: "#FFFFFF"
 };
 
 const STATUS_CLASS = {
@@ -42,13 +42,13 @@ function catLabel(key) {
 }
 
 function catColor(key) {
-  return CATEGORY_COLORS[key] || "#4DA3FF";
+  return CATEGORY_COLORS[key] || "#FFFFFF";
 }
 
 /* Original abstract system-study artwork. This is deliberately not a
    screenshot or a claim about a real interface; it visualizes the project idea. */
 function previewSVG(project) {
-  const color = "#4DA3FF";
+  const color = "#FFFFFF";
   const title = (project.title || "Project").toUpperCase();
   const shortTitle = title.length > 28 ? title.slice(0, 26) + "…" : title;
   const uid = String(project.slug || "project").replace(/[^a-zA-Z0-9_-]/g, "");
