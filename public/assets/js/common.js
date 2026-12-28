@@ -1,9 +1,9 @@
 /* Shared helpers: config loading, header/footer, badges, stylized previews. */
 
 const CATEGORY_COLORS = {
-  web: "#2E5E4E", software: "#3B5A8A", ai: "#6B4A8A", saas: "#2F6B3F",
-  healthcare: "#B0552F", research: "#4A4A48", entrepreneurship: "#B8914F",
-  gaming: "#5A3B6B", edtech: "#2E7D8A"
+  web: "#4DA3FF", software: "#4DA3FF", ai: "#4DA3FF", saas: "#4DA3FF",
+  healthcare: "#4DA3FF", research: "#4DA3FF", entrepreneurship: "#4DA3FF",
+  gaming: "#4DA3FF", edtech: "#4DA3FF"
 };
 
 const STATUS_CLASS = {
@@ -42,40 +42,40 @@ function catLabel(key) {
 }
 
 function catColor(key) {
-  return CATEGORY_COLORS[key] || "#2E5E4E";
+  return CATEGORY_COLORS[key] || "#4DA3FF";
 }
 
 /* Original abstract system-study artwork. This is deliberately not a
    screenshot or a claim about a real interface; it visualizes the project idea. */
 function previewSVG(project) {
-  const color = catColor((project.categories && project.categories[0]) || "research");
+  const color = "#4DA3FF";
   const title = (project.title || "Project").toUpperCase();
   const shortTitle = title.length > 28 ? title.slice(0, 26) + "…" : title;
   const uid = String(project.slug || "project").replace(/[^a-zA-Z0-9_-]/g, "");
-  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract system-study artwork for ${esc(title)}">
+  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract monochrome system-study artwork for ${esc(title)}">
     <defs>
       <pattern id="grid-${uid}" width="32" height="32" patternUnits="userSpaceOnUse">
-        <path d="M32 0H0V32" fill="none" stroke="#F6F3EE" stroke-opacity="0.055" stroke-width="1"/>
+        <path d="M32 0H0V32" fill="none" stroke="#F5F5F5" stroke-opacity="0.06" stroke-width="1"/>
       </pattern>
       <radialGradient id="glow-${uid}" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="${color}" stop-opacity="0.52"/>
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.42"/>
         <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="640" height="400" fill="#1B1B1A"/>
+    <rect width="640" height="400" fill="#050505"/>
     <rect width="640" height="400" fill="url(#grid-${uid})"/>
     <circle cx="468" cy="196" r="190" fill="url(#glow-${uid})"/>
-    <circle cx="468" cy="196" r="128" fill="none" stroke="${color}" stroke-opacity="0.65" stroke-width="1.2"/>
-    <circle cx="468" cy="196" r="91" fill="none" stroke="#F6F3EE" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9"/>
-    <circle cx="468" cy="196" r="48" fill="#1B1B1A" stroke="${color}" stroke-opacity="0.8" stroke-width="1.5"/>
-    <path d="M38 312C142 312 142 112 246 112S350 312 454 312 558 112 622 112" fill="none" stroke="${color}" stroke-opacity="0.7" stroke-width="1.5"/>
-    <path d="M38 338C142 338 142 138 246 138S350 338 454 338 558 138 622 138" fill="none" stroke="#F6F3EE" stroke-opacity="0.13" stroke-width="1"/>
-    <circle cx="246" cy="112" r="5" fill="#B8914F"/>
+    <circle cx="468" cy="196" r="128" fill="none" stroke="${color}" stroke-opacity="0.72" stroke-width="1.2"/>
+    <circle cx="468" cy="196" r="91" fill="none" stroke="#F5F5F5" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="2 9"/>
+    <circle cx="468" cy="196" r="48" fill="#050505" stroke="${color}" stroke-opacity="0.85" stroke-width="1.5"/>
+    <path d="M38 312C142 312 142 112 246 112S350 312 454 312 558 112 622 112" fill="none" stroke="${color}" stroke-opacity="0.72" stroke-width="1.5"/>
+    <path d="M38 338C142 338 142 138 246 138S350 338 454 338 558 138 622 138" fill="none" stroke="#F5F5F5" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="246" cy="112" r="5" fill="${color}"/>
     <circle cx="454" cy="312" r="5" fill="${color}"/>
-    <circle cx="468" cy="196" r="6" fill="#F6F3EE"/>
+    <circle cx="468" cy="196" r="6" fill="#F5F5F5"/>
     <rect x="32" y="30" width="8" height="8" fill="${color}"/>
-    <text x="52" y="39" font-family="monospace" font-size="11" fill="#F6F3EE" letter-spacing="2">${esc(shortTitle)}</text>
-    <text x="32" y="370" font-family="monospace" font-size="10" fill="#F6F3EE" fill-opacity="0.48" letter-spacing="2">CONCEPT / SYSTEM STUDY</text>
+    <text x="52" y="39" font-family="monospace" font-size="11" fill="#F5F5F5" letter-spacing="2">${esc(shortTitle)}</text>
+    <text x="32" y="370" font-family="monospace" font-size="10" fill="#F5F5F5" fill-opacity="0.5" letter-spacing="2">CONCEPT / SYSTEM STUDY</text>
     <text x="608" y="370" text-anchor="end" font-family="monospace" font-size="10" fill="${color}" letter-spacing="2">OU / ${esc(uid.toUpperCase())}</text>
   </svg>`;
 }
@@ -154,6 +154,7 @@ function injectFooter() {
 /* Reveal fallback for pages without the GSAP enhancement. When the motion
    layer is active it owns reveal timing, including dynamically filtered cards. */
 function observeReveal() {
+  if (window.ParticleSystem) window.ParticleSystem.refresh();
   if (window.SiteAnim && window.SiteAnim.active) {
     window.SiteAnim.refresh();
     return;
@@ -164,11 +165,4 @@ function observeReveal() {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.08 });
   els.forEach(e => io.observe(e));
-}
-
-function setAccent(hex) {
-  if (hex && /^#?[0-9a-fA-F]{3,6}$/.test(hex)) {
-    if (hex[0] !== "#") hex = "#" + hex;
-    document.documentElement.style.setProperty("--accent", hex);
-  }
 }

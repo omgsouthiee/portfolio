@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Osagie Uduebor monogram placeholder">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Osagie Uduebor monochrome monogram placeholder">
   <!-- Placeholder identity artwork. The owner can replace this through admin.html. -->
   <defs>
     <linearGradient id="core" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3D7560"/>
-      <stop offset="1" stop-color="#142B24"/>
+      <stop offset="0" stop-color="#111111"/>
+      <stop offset="1" stop-color="#050505"/>
     </linearGradient>
     <radialGradient id="halo" cx="50%" cy="45%" r="65%">
-      <stop offset="0" stop-color="#2E5E4E" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#1B1B1A" stop-opacity="0"/>
+      <stop offset="0" stop-color="#4DA3FF" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#050505" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="320" height="320" rx="28" fill="#1B1B1A"/>
+  <rect width="320" height="320" rx="28" fill="#050505"/>
   <rect width="320" height="320" rx="28" fill="url(#halo)"/>
-  <circle cx="160" cy="150" r="112" fill="none" stroke="#B8914F" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="2 8"/>
-  <circle cx="160" cy="150" r="88" fill="url(#core)" stroke="#F6F3EE" stroke-opacity=".45" stroke-width="1.5"/>
-  <circle cx="160" cy="150" r="70" fill="none" stroke="#F6F3EE" stroke-opacity=".18"/>
-  <path d="M48 150H272M160 38V262" stroke="#F6F3EE" stroke-opacity=".08"/>
-  <text x="160" y="174" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="600" fill="#F6F3EE" letter-spacing="-5">OU</text>
-  <text x="160" y="278" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="#B8914F">OSAGIE UDUEBOR</text>
-  <circle cx="48" cy="150" r="4" fill="#B8914F"/>
-  <circle cx="272" cy="150" r="4" fill="#2E5E4E"/>
+  <circle cx="160" cy="150" r="112" fill="none" stroke="#4DA3FF" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="2 8"/>
+  <circle cx="160" cy="150" r="88" fill="url(#core)" stroke="#F5F5F5" stroke-opacity=".45" stroke-width="1.5"/>
+  <circle cx="160" cy="150" r="70" fill="none" stroke="#F5F5F5" stroke-opacity=".18"/>
+  <path d="M48 150H272M160 38V262" stroke="#F5F5F5" stroke-opacity=".08"/>
+  <text x="160" y="174" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="600" fill="#F5F5F5" letter-spacing="-5">OU</text>
+  <text x="160" y="278" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="#4DA3FF">OSAGIE UDUEBOR</text>
+  <circle cx="48" cy="150" r="4" fill="#4DA3FF"/>
+  <circle cx="272" cy="150" r="4" fill="#F5F5F5"/>
 </svg>

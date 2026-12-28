@@ -14,16 +14,21 @@ function statusLegend() {
 }
 
 function projectCard(p) {
-  return `<a class="card project-card reveal" data-tilt style="--card-accent:${catColor(p.categories[0] || "research")}" href="project.html?slug=${encodeURIComponent(p.slug)}">
-    <div class="preview">${previewSVG(p)}</div>
+  return `<article class="card project-card reveal" data-project-card="${esc(p.slug)}" data-tilt style="--card-accent:${catColor(p.categories[0] || "research")}">
+    <div class="preview particle-preview" data-project-open role="button" tabindex="0" aria-haspopup="dialog" aria-label="Expand particle detail for ${esc(p.title)}">
+      <div class="particle-fallback">${previewSVG(p)}</div>
+      <canvas class="project-particle-canvas" data-particle-bubble="${esc(p.slug)}" aria-hidden="true"></canvas>
+      <span class="particle-preview-label">PARTICLE STUDY / EXPAND</span>
+    </div>
     <div class="body">
       <div class="meta">${p.categories.map(catLabel).join(" · ")}</div>
       <h3>${esc(p.title)}</h3>
       <p class="muted" style="margin:6px 0 12px">${esc(p.summary)}</p>
       ${statusBadge(p.status)}
       <div class="stack" style="margin-top:12px">${tagsHTML(p.tags)}</div>
+      <a class="case-link" href="project.html?slug=${encodeURIComponent(p.slug)}">Full case study ↗</a>
     </div>
-  </a>`;
+  </article>`;
 }
 
 function getParam(name) {
@@ -54,7 +59,7 @@ function renderHome(c, cfg) {
         <div class="hero-system reveal">
           <div class="visual-frame" data-parallax="-4">
             <div class="visual-topline"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
-            <canvas id="system-visual" role="img" aria-label="Animated orbital map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
+            <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated blue particle map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
             <div class="visual-profile">
               <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile">
               <span>INDEPENDENT<br>BUILDER</span>
@@ -222,6 +227,8 @@ function renderProjects(c, cfg) {
     apply();
   }));
   search.addEventListener("input", apply);
+  // Apply a category supplied in the URL as well as subsequent filter clicks.
+  apply();
 }
 
 /* ---------- PROJECT DETAIL ---------- */
@@ -492,7 +499,7 @@ function renderScholarship(c, cfg) {
 (async function () {
   const cfg = await loadConfig();
   window.__CFG = cfg;
-  setAccent(cfg.accent);
+  // The art direction is intentionally fixed to monochrome + blue.
   const page = document.body.getAttribute("data-page");
   injectHeader(page);
   injectFooter();
@@ -503,6 +510,7 @@ function renderScholarship(c, cfg) {
     skills: renderSkills, contact: renderContact, "scholarship-tracker": renderScholarship
   };
   (renderers[page] || renderHome)(content, cfg);
+  if (window.ParticleSystem) window.ParticleSystem.init();
   if (window.SiteAnim) window.SiteAnim.init();
   else observeReveal();
 })();

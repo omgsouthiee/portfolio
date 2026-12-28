@@ -28,7 +28,7 @@ window.PROJECTS = [
     problem:
       "Independent beauty brands need more than a template storefront. They need a dependable commerce system: accurate inventory, accountable customer accounts, reservation handling, and an owner-facing console that reflects real operations rather than a demo.",
     vision:
-      "A refined, minimal commerce experience — gold visual details, a sun-and-moon insignia, and a backend the founder can actually run the business from.",
+      "A refined, minimal commerce experience — monochrome details, blue accents, a sun-and-moon insignia, and a backend the founder can actually run the business from.",
     research:
       "Digital business infrastructure covering storefront, inventory, accounts, payments, reservations, administrative controls, analytics, and email systems. Paired with brand and regulatory research (NAFDAC, GMP, stability testing, PET/ISO 11930, Certificates of Analysis, manufacturer evaluation, MOQs).",
     architecture:
@@ -46,7 +46,7 @@ window.PROJECTS = [
       "Keeping the storefront fast while the Founder Console stays fully featured; modeling reservations and inventory state cleanly; payment-integration correctness and session security.",
     results: [
       "Working commerce architecture with storefront and admin surfaces",
-      "Brand system (sun-and-moon insignia, gold detailing, 30 ml serum packaging direction)"
+      "Brand system (sun-and-moon insignia, monochrome detailing, 30 ml serum packaging direction)"
     ],
     statusNote:
       "Website and commerce infrastructure are in active development. Brand and regulatory research are underway; manufacturing and retail launch are not claimed as completed.",
@@ -72,7 +72,7 @@ window.PROJECTS = [
     problem:
       "Most feedback tools trade user privacy for convenience. MERIT explores a privacy-conscious model for collecting feedback, managing reviews, and surfacing organizational insight without unnecessary data collection.",
     vision:
-      "A calm, understated feedback product — warm ivory and deep green — where privacy is the default and AI assists rather than exploits.",
+      "A calm, understated feedback product — black, white, and blue accents — where privacy is the default and AI assists rather than exploits.",
     research:
       "Authentication architecture (Better Auth), Vercel deployment mechanics, captcha integration investigations, and Groq AI integration research for assisted functionality.",
     architecture:

@@ -5,7 +5,6 @@
 (async function () {
   const cfg = await loadConfig();
   window.__CFG = cfg;
-  setAccent(cfg.accent);
   injectHeader("admin");
   injectFooter();
 
@@ -40,8 +39,6 @@
           <div class="hint">Upload an image (stored as a data URI). To revert, click “Use default”.</div>
           <button class="btn btn-ghost" type="button" id="reset-img" style="margin-top:8px">Use default</button>
         </div>
-
-        <div class="field"><label>Accent color</label><input id="f-accent" type="color" value="${esc(cfg.accent||"#2E5E4E")}" style="height:42px;width:80px;padding:4px"></div>
 
         <div class="field"><label>GitHub URL</label><input id="f-github" value="${esc((cfg.socials&&cfg.socials.github)||"")}"></div>
         <div class="field"><label>X / Twitter URL</label><input id="f-x" value="${esc((cfg.socials&&cfg.socials.x)||"")}"></div>
@@ -83,7 +80,6 @@
       bioShort: document.getElementById("f-bioShort").value,
       bioLong: document.getElementById("f-bioLong").value,
       profileImage: imageData,
-      accent: document.getElementById("f-accent").value,
       socials: {
         github: document.getElementById("f-github").value,
         x: document.getElementById("f-x").value,
@@ -100,8 +96,8 @@
   }
   function setStatus(msg, ok) {
     const s = document.getElementById("status");
-    s.style.display = "block"; s.style.borderColor = ok ? "#cfe3d3" : "#ecd9ad";
-    s.style.background = ok ? "#eef6f0" : "#fbf3df"; s.style.color = ok ? "#2f6b3f" : "#8a5a00";
+    s.style.display = "block"; s.style.borderColor = ok ? "#4DA3FF" : "#F5F5F5";
+    s.style.background = "#0B0B0B"; s.style.color = ok ? "#DCEBFF" : "#F5F5F5";
     s.textContent = msg;
   }
 
@@ -137,6 +133,7 @@
     location.reload();
   });
 
+  if (window.ParticleSystem) window.ParticleSystem.init();
   if (window.SiteAnim) window.SiteAnim.init();
   else observeReveal();
 })();

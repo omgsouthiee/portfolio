@@ -4,10 +4,11 @@ A complete, static, high-performance portfolio site for **Osagie Peter Uduebor**
 multidisciplinary product builder, web developer, and technology researcher.
 
 - **Stack:** Plain HTML + CSS + vanilla JS (no build step, fast, easy to maintain).
-- **Motion:** locally vendored GSAP + ScrollTrigger + Lenis, an original pointer-reactive canvas system map, and a short skippable particle opening on the homepage. Reduced-motion and no-GSAP fallbacks are included. See `THIRD_PARTY_NOTICES.md` for licenses.
-- **Art direction:** cinematic dark/light editorial layouts, oversized typography, original abstract project artwork, and a discipline index. Project previews are explicitly illustrative system studies, not fake screenshots.
+- **Motion:** locally vendored GSAP + ScrollTrigger + Lenis, a continuous ambient blue particle field, a living hero particle map, and project-specific particle bubbles. Off-screen fields pause, and reduced-motion mode renders static fields. See `THIRD_PARTY_NOTICES.md` for licenses.
+- **Art direction:** premium black-and-white editorial layouts, oversized typography, blue particle accents, and original abstract project artwork. Every project card expands into a particle study with its real status and project details; previews are illustrative system studies, not fake screenshots.
+- **Interaction:** project bubbles support pointer and keyboard expansion, Escape/backdrop dismissal, focus return, filtering, and mobile layouts. The interface uses a fixed monochrome/blue palette.
 - **Data-driven:** projects, research, scholarships, and skills live in `public/assets/js/data/`.
-- **Admin panel:** `admin.html` lets you edit your name, profile picture, bio, and links.
+- **Admin panel:** `admin.html` lets you edit your name, profile picture, bio, and links. The site accent is intentionally fixed to blue.
   Edits persist via a Netlify serverless function + Netlify Blobs (free, no database).
 
 ## Local preview

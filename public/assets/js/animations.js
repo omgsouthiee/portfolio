@@ -41,8 +41,6 @@
   const SiteAnim = {
     active: false,
     lenis: null,
-    openingActive: false,
-    openingTimeline: null,
 
     init() {
       if (initialized) { this.refresh(); return; }
@@ -61,9 +59,7 @@
         this._smoothScroll();
         this._progress();
         this._nav();
-        this._opening();
         this._hero();
-        this._aurora();
         this._reveals();
         this._counters();
         this._parallax();
@@ -86,8 +82,6 @@
       } catch (error) {
         // Never leave the site invisible because an enhancement failed.
         this.active = false;
-        this.openingActive = false;
-        document.querySelectorAll(".opening-sequence").forEach((el) => el.remove());
         document.body.classList.remove("js-anim");
         revealFallback();
         if (window.console && console.warn) console.warn("Motion enhancement skipped:", error);
@@ -143,168 +137,14 @@
       window.addEventListener("mousemove", (event) => {
         dotX(event.clientX); dotY(event.clientY); ringX(event.clientX); ringY(event.clientY);
       }, { passive: true });
-      const grow = () => window.gsap.to(ring, { scale: 1.8, borderColor: "#2E5E4E", duration: 0.25 });
-      const shrink = () => window.gsap.to(ring, { scale: 1, borderColor: "rgba(27,27,26,.35)", duration: 0.25 });
+      const grow = () => window.gsap.to(ring, { scale: 1.8, borderColor: "#4DA3FF", duration: 0.25 });
+      const shrink = () => window.gsap.to(ring, { scale: 1, borderColor: "rgba(77,163,255,.55)", duration: 0.25 });
       document.querySelectorAll("a, button, .card, input, textarea").forEach((el) => {
         el.addEventListener("mouseenter", grow);
         el.addEventListener("mouseleave", shrink);
       });
       document.addEventListener("mouseleave", () => window.gsap.to([dot, ring], { opacity: 0, duration: 0.2 }));
       document.addEventListener("mouseenter", () => window.gsap.to([dot, ring], { opacity: 1, duration: 0.2 }));
-    },
-
-    _opening() {
-      if (document.body.getAttribute("data-page") !== "home" || this.openingActive) return;
-      const overlay = document.createElement("div");
-      overlay.className = "opening-sequence particle-intro";
-      overlay.innerHTML = `<canvas aria-hidden="true"></canvas><button class="opening-skip" type="button" aria-label="Skip particle introduction">Skip</button>`;
-      document.body.appendChild(overlay);
-      const canvas = overlay.querySelector("canvas");
-      const context = canvas.getContext("2d");
-      if (!context) { overlay.remove(); return; }
-
-      this.openingActive = true;
-      let width = 0;
-      let height = 0;
-      let particles = [];
-      let frameId = 0;
-      let fade = null;
-      let safety = 0;
-      let finished = false;
-      const started = performance.now();
-      const center = () => ({ x: width / 2, y: height / 2 });
-      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-
-      const resize = () => {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const count = Math.max(64, Math.min(180, Math.floor((width * height) / 9000)));
-        const radius = Math.min(width, height) * 0.20;
-        particles = Array.from({ length: count }, (_, index) => {
-          const side = index % 4;
-          const along = Math.random();
-          const start = side === 0 ? { x: along * width, y: -24 }
-            : side === 1 ? { x: width + 24, y: along * height }
-            : side === 2 ? { x: along * width, y: height + 24 }
-            : { x: -24, y: along * height };
-          return {
-            sx: start.x,
-            sy: start.y,
-            angle: (index / count) * Math.PI * 2 + Math.random() * 0.08,
-            radius: radius * (0.88 + Math.random() * 0.24),
-            delay: Math.random() * 0.32,
-            size: 0.8 + Math.random() * 1.8,
-            depth: 0.45 + Math.random() * 0.55,
-            color: index % 7 === 0 ? "184,145,79" : index % 4 === 0 ? "46,94,78" : "246,243,238"
-          };
-        });
-      };
-
-      const position = (particle, time) => {
-        const c = center();
-        const local = clamp((time - particle.delay) / 1.2, 0, 1);
-        const ease = 1 - Math.pow(1 - local, 3);
-        const angle = particle.angle + time * 0.16;
-        const targetX = c.x + Math.cos(angle) * particle.radius;
-        const targetY = c.y + Math.sin(angle) * particle.radius * 0.72;
-        let x = particle.sx + (targetX - particle.sx) * ease;
-        let y = particle.sy + (targetY - particle.sy) * ease;
-        const disperse = clamp((time - 1.65) / 0.9, 0, 1);
-        const dx = x - c.x;
-        const dy = y - c.y;
-        const length = Math.sqrt(dx * dx + dy * dy) || 1;
-        x += (dx / length) * disperse * 150 * particle.depth;
-        y += (dy / length) * disperse * 110 * particle.depth;
-        return { x, y, alpha: Math.min(1, local * 1.5) * (1 - disperse) };
-      };
-
-      const draw = (now) => {
-        if (finished || !canvas.isConnected) return;
-        const time = (now - started) / 1000;
-        const c = center();
-        context.clearRect(0, 0, width, height);
-        context.fillStyle = "#151713";
-        context.fillRect(0, 0, width, height);
-        const glow = context.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.min(width, height) * 0.42);
-        glow.addColorStop(0, "rgba(46,94,78,0.22)");
-        glow.addColorStop(1, "rgba(21,23,19,0)");
-        context.fillStyle = glow;
-        context.fillRect(0, 0, width, height);
-
-        const pulse = clamp((time - 0.9) / 0.25, 0, 1) * clamp((1.9 - time) / 0.6, 0, 1);
-        if (pulse > 0) {
-          const pulseGlow = context.createRadialGradient(c.x, c.y, 0, c.x, c.y, Math.min(width, height) * 0.28);
-          pulseGlow.addColorStop(0, `rgba(184,145,79,${pulse * 0.13})`);
-          pulseGlow.addColorStop(1, "rgba(184,145,79,0)");
-          context.fillStyle = pulseGlow;
-          context.fillRect(0, 0, width, height);
-        }
-        const wave = clamp((time - 1.1) / 1.1, 0, 1);
-        if (wave > 0 && wave < 1 && particles.length) {
-          context.beginPath();
-          context.ellipse(c.x, c.y, particles[0].radius * (1 + wave * 0.75), particles[0].radius * 0.72 * (1 + wave * 0.75), 0, 0, Math.PI * 2);
-          context.strokeStyle = `rgba(246,243,238,${(1 - wave) * 0.18})`;
-          context.lineWidth = 1;
-          context.stroke();
-        }
-
-        const ringAlpha = clamp((time - 0.85) / 0.45, 0, 1) * clamp((2.35 - time) / 0.7, 0, 1);
-        if (ringAlpha > 0) {
-          context.beginPath();
-          context.ellipse(c.x, c.y, particles[0].radius, particles[0].radius * 0.72, 0, 0, Math.PI * 2);
-          context.strokeStyle = `rgba(184,145,79,${ringAlpha * 0.28})`;
-          context.lineWidth = 1;
-          context.stroke();
-        }
-
-        particles.forEach((particle) => {
-          const point = position(particle, time);
-          const previous = position(particle, Math.max(0, time - 0.07));
-          const alpha = point.alpha * particle.depth;
-          if (alpha <= 0) return;
-          context.beginPath();
-          context.moveTo(previous.x, previous.y);
-          context.lineTo(point.x, point.y);
-          context.strokeStyle = `rgba(${particle.color},${alpha * 0.46})`;
-          context.lineWidth = particle.size * 0.75;
-          context.stroke();
-          context.beginPath();
-          context.arc(point.x, point.y, particle.size * 2.8, 0, Math.PI * 2);
-          context.fillStyle = `rgba(${particle.color},${alpha * 0.08})`;
-          context.fill();
-          context.beginPath();
-          context.arc(point.x, point.y, particle.size, 0, Math.PI * 2);
-          context.fillStyle = `rgba(${particle.color},${alpha * 0.9})`;
-          context.fill();
-        });
-        if (time < 2.8) frameId = requestAnimationFrame(draw);
-      };
-
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        cancelAnimationFrame(frameId);
-        window.clearTimeout(safety);
-        window.removeEventListener("resize", resize);
-        if (fade) fade.kill();
-        overlay.remove();
-        this.openingActive = false;
-      };
-
-      resize();
-      window.addEventListener("resize", resize);
-      window.gsap.fromTo(canvas, { scale: 1.045 }, { scale: 1, duration: 2.4, ease: "power2.out" });
-      overlay.querySelector(".opening-skip").addEventListener("click", finish);
-      frameId = requestAnimationFrame(draw);
-      fade = window.gsap.to(overlay, { opacity: 0, duration: 0.65, delay: 2.0, ease: "power2.inOut", onComplete: finish });
-      this.openingTimeline = fade;
-      safety = window.setTimeout(finish, 4200);
     },
 
     _nav() {
@@ -332,7 +172,7 @@
       const words = heading ? heading.querySelectorAll(".word > span") : [];
       window.gsap.set(heroElements, { opacity: 0, y: 30 });
       window.gsap.set(words, { opacity: 0, y: 30 });
-      const timeline = window.gsap.timeline({ delay: 0.8 });
+      const timeline = window.gsap.timeline({ delay: 0.18 });
       timeline.to(heroElements, { opacity: 1, y: 0, duration: 0.85, stagger: 0.1, ease: "power3.out" }, 0)
         .to(words, { opacity: 1, y: 0, duration: 0.85, stagger: 0.045, ease: "power3.out" }, 0.12);
 
@@ -340,18 +180,18 @@
       if (portrait) {
         window.gsap.fromTo(portrait,
           { scale: 1.06, opacity: 0 },
-          { scale: 1, opacity: 1, duration: 1.05, ease: "power3.out", delay: 0.55 }
+          { scale: 1, opacity: 1, duration: 1.05, ease: "power3.out", delay: 0.25 }
         );
       }
       const visual = hero.querySelector(".visual-frame");
       if (visual) {
         window.gsap.fromTo(visual,
           { scale: 0.92, rotation: 2, opacity: 0 },
-          { scale: 1, rotation: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.65 }
+          { scale: 1, rotation: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.3 }
         );
       }
       const cue = hero.querySelector(".scroll-cue");
-      if (cue) window.gsap.to(cue, { y: 7, repeat: -1, yoyo: true, duration: 1.1, ease: "sine.inOut", delay: 1.6 });
+      if (cue) window.gsap.to(cue, { y: 7, repeat: -1, yoyo: true, duration: 1.1, ease: "sine.inOut", delay: 0.8 });
     },
 
     _reveals() {
@@ -471,60 +311,6 @@
           }
         );
       });
-    },
-
-    _aurora() {
-      const hero = document.querySelector("main .hero");
-      if (!hero) return;
-      if (window.HeroVisual && window.HeroVisual.init()) return;
-      if (hero.querySelector(".aurora")) return;
-      const canvas = document.createElement("canvas");
-      canvas.className = "aurora";
-      canvas.setAttribute("aria-hidden", "true");
-      hero.prepend(canvas);
-      hero.classList.add("has-aurora");
-      const context = canvas.getContext("2d");
-      if (!context) { canvas.remove(); return; }
-      const colors = ["#2E5E4E", "#3B5A8A", "#B8914F", "#6B4A8A"];
-      let width = 0;
-      let height = 0;
-      let blobs = [];
-      const resize = () => {
-        width = canvas.width = hero.offsetWidth;
-        height = canvas.height = hero.offsetHeight;
-        blobs = colors.map((color) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          radius: 180 + Math.random() * 160,
-          color,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25
-        }));
-      };
-      resize();
-      window.addEventListener("resize", resize);
-      window.addEventListener("load", resize, { once: true });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize).catch(() => {});
-      const frame = () => {
-        context.clearRect(0, 0, width, height);
-        context.globalCompositeOperation = "multiply";
-        blobs.forEach((blob) => {
-          blob.x += blob.vx; blob.y += blob.vy;
-          if (blob.x < -blob.radius) blob.x = width + blob.radius;
-          if (blob.x > width + blob.radius) blob.x = -blob.radius;
-          if (blob.y < -blob.radius) blob.y = height + blob.radius;
-          if (blob.y > height + blob.radius) blob.y = -blob.radius;
-          const gradient = context.createRadialGradient(blob.x, blob.y, 0, blob.x, blob.y, blob.radius);
-          gradient.addColorStop(0, blob.color + "44");
-          gradient.addColorStop(1, blob.color + "00");
-          context.fillStyle = gradient;
-          context.beginPath();
-          context.arc(blob.x, blob.y, blob.radius, 0, Math.PI * 2);
-          context.fill();
-        });
-        requestAnimationFrame(frame);
-      };
-      frame();
     }
   };
 
