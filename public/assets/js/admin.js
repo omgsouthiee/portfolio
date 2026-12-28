@@ -70,6 +70,8 @@
 
         <div class="field"><label for="f-github">GitHub URL</label><input id="f-github" value="${esc((cfg.socials&&cfg.socials.github)||"")}"></div>
         <div class="field"><label for="f-x">X / Twitter URL</label><input id="f-x" value="${esc((cfg.socials&&cfg.socials.x)||"")}"></div>
+        <div class="field"><label for="f-telegram">Telegram URL</label><input id="f-telegram" value="${esc((cfg.socials&&cfg.socials.telegram)||"")}"></div>
+        <div class="field"><label for="f-whatsapp">WhatsApp URL</label><input id="f-whatsapp" value="${esc((cfg.socials&&cfg.socials.whatsapp)||"")}"></div>
         <div class="field"><label for="f-linkedin">LinkedIn URL</label><input id="f-linkedin" value="${esc((cfg.socials&&cfg.socials.linkedin)||"")}"></div>
 
         <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
@@ -173,6 +175,8 @@
       socials: {
         github: document.getElementById("f-github").value,
         x: document.getElementById("f-x").value,
+        telegram: document.getElementById("f-telegram").value,
+        whatsapp: document.getElementById("f-whatsapp").value,
         linkedin: document.getElementById("f-linkedin").value,
         email: "mailto:" + document.getElementById("f-email").value
       }

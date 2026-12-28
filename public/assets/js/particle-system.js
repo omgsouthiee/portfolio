@@ -9,7 +9,6 @@
   "use strict";
 
   const PARTICLE = "0,0,0";
-  const INK = "0,0,0";
   const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   let reducedMotion = !!(motionQuery && motionQuery.matches);
   const fields = new Set();
@@ -172,10 +171,6 @@
         context.strokeStyle = `rgba(${PARTICLE},0.72)`;
         context.lineWidth = 1.2;
         context.stroke();
-        context.textAlign = "center";
-        context.fillStyle = `rgba(${INK},0.92)`;
-        context.font = `${Math.max(20, coreRadius * 0.72)}px Georgia, serif`;
-        context.fillText("OU", cx, cy + coreRadius * 0.14);
       }
     }
 

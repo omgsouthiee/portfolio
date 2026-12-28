@@ -43,6 +43,8 @@ function renderHome(c, cfg) {
   const inProgress = projects.filter(p => p.status === "In progress").length;
   const handle = String(cfg.handle || "").trim().replace(/^@/, "");
   const xUrl = cfg.socials && cfg.socials.x ? cfg.socials.x : "";
+  const telegramUrl = cfg.socials && cfg.socials.telegram ? cfg.socials.telegram : "";
+  const whatsappUrl = cfg.socials && cfg.socials.whatsapp ? cfg.socials.whatsapp : "";
   const coverImage = cfg.coverImage || "";
   c.innerHTML = `
     <section class="hero home-hero x-profile-hero">
@@ -60,6 +62,8 @@ function renderHome(c, cfg) {
                 <a class="btn btn-primary" href="projects.html">View work</a>
                 <a class="btn" href="contact.html">Contact</a>
                 ${xUrl ? `<a class="btn btn-ghost" href="${esc(xUrl)}" target="_blank" rel="noopener">X profile ↗</a>` : ""}
+                ${telegramUrl ? `<a class="btn btn-ghost" href="${esc(telegramUrl)}" target="_blank" rel="noopener">Telegram ↗</a>` : ""}
+                ${whatsappUrl ? `<a class="btn btn-ghost" href="${esc(whatsappUrl)}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ""}
               </div>
             </div>
             <div class="x-profile-identity">
@@ -430,6 +434,8 @@ function renderContact(c, cfg) {
           ${cfg.email ? `<a class="btn btn-primary" href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : ""}
           ${socials.github ? `<a class="btn" href="${esc(socials.github)}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
           ${socials.x ? `<a class="btn" href="${esc(socials.x)}" target="_blank" rel="noopener">X ↗</a>` : ""}
+          ${socials.telegram ? `<a class="btn" href="${esc(socials.telegram)}" target="_blank" rel="noopener">Telegram ↗</a>` : ""}
+          ${socials.whatsapp ? `<a class="btn" href="${esc(socials.whatsapp)}" target="_blank" rel="noopener">WhatsApp ↗</a>` : ""}
           ${socials.linkedin ? `<a class="btn" href="${esc(socials.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ""}
         </div>
         <form id="cf" class="card" style="margin-top:10px" onsubmit="return buildMail(event)">

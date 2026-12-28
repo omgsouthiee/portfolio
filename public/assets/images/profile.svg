@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Osagie Uduebor black-and-white monogram placeholder">
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Osagie Uduebor abstract black-and-white profile placeholder">
   <!-- Placeholder identity artwork. The owner can replace this through admin.html. -->
   <defs>
     <radialGradient id="halo" cx="50%" cy="45%" r="65%">
@@ -12,7 +12,6 @@
   <circle cx="160" cy="150" r="88" fill="#FFFFFF" stroke="#000000" stroke-opacity=".55" stroke-width="1.5"/>
   <circle cx="160" cy="150" r="70" fill="none" stroke="#000000" stroke-opacity=".22"/>
   <path d="M48 150H272M160 38V262" stroke="#000000" stroke-opacity=".12"/>
-  <text x="160" y="174" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="600" fill="#000000" letter-spacing="-5">OU</text>
   <text x="160" y="278" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="#000000">OSAGIE UDUEBOR</text>
   <circle cx="48" cy="150" r="4" fill="#000000"/>
   <circle cx="272" cy="150" r="4" fill="#000000"/>

@@ -83,7 +83,7 @@ function previewSVG(project) {
     <rect x="32" y="30" width="8" height="8" fill="${color}"/>
     <text x="52" y="39" font-family="monospace" font-size="11" fill="#000000" letter-spacing="2">${esc(shortTitle)}</text>
     <text x="32" y="370" font-family="monospace" font-size="10" fill="#000000" fill-opacity="0.5" letter-spacing="2">CONCEPT / SYSTEM STUDY</text>
-    <text x="608" y="370" text-anchor="end" font-family="monospace" font-size="10" fill="${color}" letter-spacing="2">OU / ${esc(uid.toUpperCase())}</text>
+    <text x="608" y="370" text-anchor="end" font-family="monospace" font-size="10" fill="${color}" letter-spacing="2">PROJECT / ${esc(uid.toUpperCase())}</text>
   </svg>`;
 }
 
@@ -135,6 +135,9 @@ function injectFooter() {
   const year = new Date().getFullYear();
   const socials = cfg.socials || {};
   const gh = socials.github ? `<a href="${esc(socials.github)}" target="_blank" rel="noopener">GitHub</a>` : "";
+  const x = socials.x ? `<a href="${esc(socials.x)}" target="_blank" rel="noopener">X</a>` : "";
+  const telegram = socials.telegram ? `<a href="${esc(socials.telegram)}" target="_blank" rel="noopener">Telegram</a>` : "";
+  const whatsapp = socials.whatsapp ? `<a href="${esc(socials.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : "";
   el.innerHTML = `
     <div class="wrap">
       <div class="footer-grid">
@@ -150,7 +153,7 @@ function injectFooter() {
             </div></div>
           <div><div class="faint" style="font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Connect</div>
             <div style="display:flex;flex-direction:column;gap:6px">
-              ${gh ? gh + " " : ""}<a href="contact.html">Contact</a><a href="admin.html">Admin</a>
+              ${gh ? gh + " " : ""}${x ? x + " " : ""}${telegram ? telegram + " " : ""}${whatsapp ? whatsapp + " " : ""}<a href="contact.html">Contact</a><a href="admin.html">Admin</a>
             </div></div>
         </div>
       </div>
