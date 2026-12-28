@@ -639,3 +639,43 @@ body[data-page="home"] .site-footer .faint { color: rgba(246, 243, 238, 0.38); }
   .visual-frame { transform: none !important; }
   .project-card .preview svg { transition: none; }
 }
+
+/* ---------- Cinematic particle opening ---------- */
+.particle-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  overflow: hidden;
+  background: #151713;
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.32);
+}
+.particle-intro canvas { display: block; width: 100%; height: 100%; }
+.particle-intro .opening-skip {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  padding: 9px 13px;
+  border: 1px solid rgba(246, 243, 238, 0.24);
+  border-radius: 2px;
+  background: rgba(21, 23, 19, 0.35);
+  color: rgba(246, 243, 238, 0.68);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.particle-intro .opening-skip:hover,
+.particle-intro .opening-skip:focus-visible {
+  color: #F6F3EE;
+  border-color: #B8914F;
+  background: rgba(46, 94, 78, 0.35);
+}
+@media (max-width: 600px) {
+  .particle-intro .opening-skip { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .particle-intro { display: none !important; }
+}
