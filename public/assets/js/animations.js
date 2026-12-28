@@ -65,6 +65,7 @@
         this._counters();
         this._parallax();
         this._skillBars();
+        this._showcase();
 
         if (finePointer) {
           this._cursor();
@@ -199,6 +200,13 @@
           { scale: 1, opacity: 1, duration: 1.05, ease: "power3.out", delay: 0.55 }
         );
       }
+      const visual = hero.querySelector(".visual-frame");
+      if (visual) {
+        window.gsap.fromTo(visual,
+          { scale: 0.92, rotation: 2, opacity: 0 },
+          { scale: 1, rotation: 0, opacity: 1, duration: 1.2, ease: "power3.out", delay: 0.65 }
+        );
+      }
       const cue = hero.querySelector(".scroll-cue");
       if (cue) window.gsap.to(cue, { y: 7, repeat: -1, yoyo: true, duration: 1.1, ease: "sine.inOut", delay: 1.6 });
     },
@@ -212,13 +220,15 @@
       revealTriggers = [];
       const elements = window.gsap.utils.toArray(".reveal");
       if (!elements.length) return;
-      window.gsap.set(elements, { opacity: 0, y: 26 });
+      // Keep off-screen content visible in full-page previews and screenshots.
+      // The entrance starts only when an element actually approaches the viewport.
       revealTriggers = window.ScrollTrigger.batch(elements, {
         start: "top 88%",
         once: true,
-        onEnter: (batch) => window.gsap.to(batch, {
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", overwrite: true
-        })
+        onEnter: (batch) => window.gsap.fromTo(batch,
+          { opacity: 0, y: 48 },
+          { opacity: 1, y: 0, duration: 0.95, stagger: 0.12, ease: "power3.out", overwrite: true }
+        )
       });
     },
 
@@ -228,13 +238,17 @@
         const suffix = el.getAttribute("data-suffix") || "";
         const render = (value) => { el.textContent = Math.round(value) + suffix; };
         if (!hasScrollTrigger()) { render(end); return; }
-        const object = { value: 0 };
-        render(0);
+        const object = { value: end };
+        render(end);
         window.ScrollTrigger.create({
           trigger: el,
           start: "top 92%",
           once: true,
-          onEnter: () => window.gsap.to(object, { value: end, duration: 1.35, ease: "power2.out", onUpdate: () => render(object.value) })
+          onEnter: () => {
+            object.value = 0;
+            render(0);
+            window.gsap.to(object, { value: end, duration: 1.35, ease: "power2.out", onUpdate: () => render(object.value) });
+          }
         });
       });
     },
@@ -298,9 +312,29 @@
       });
     },
 
+    _showcase() {
+      if (!hasScrollTrigger()) return;
+      window.gsap.utils.toArray(".work-showcase .project-card").forEach((card, index) => {
+        const artwork = card.querySelector(".preview svg");
+        if (!artwork) return;
+        window.gsap.fromTo(artwork,
+          { xPercent: index % 2 ? 5 : -5, scale: 1.08 },
+          {
+            xPercent: 0,
+            scale: 1,
+            duration: 1.15,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 86%", once: true }
+          }
+        );
+      });
+    },
+
     _aurora() {
       const hero = document.querySelector("main .hero");
-      if (!hero || hero.querySelector(".aurora")) return;
+      if (!hero) return;
+      if (window.HeroVisual && window.HeroVisual.init()) return;
+      if (hero.querySelector(".aurora")) return;
       const canvas = document.createElement("canvas");
       canvas.className = "aurora";
       canvas.setAttribute("aria-hidden", "true");

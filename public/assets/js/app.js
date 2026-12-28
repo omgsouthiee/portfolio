@@ -14,7 +14,7 @@ function statusLegend() {
 }
 
 function projectCard(p) {
-  return `<a class="card project-card reveal" data-tilt href="project.html?slug=${encodeURIComponent(p.slug)}">
+  return `<a class="card project-card reveal" data-tilt style="--card-accent:${catColor(p.categories[0] || "research")}" href="project.html?slug=${encodeURIComponent(p.slug)}">
     <div class="preview">${previewSVG(p)}</div>
     <div class="body">
       <div class="meta">${p.categories.map(catLabel).join(" · ")}</div>
@@ -37,23 +37,29 @@ function renderHome(c, cfg) {
   const cats = window.CATEGORIES || [];
   const inProgress = projects.filter(p => p.status === "In progress").length;
   c.innerHTML = `
-    <section class="hero">
-      <div class="wrap" style="display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center">
-        <div class="reveal">
+    <section class="hero home-hero">
+      <div class="wrap home-hero-grid">
+        <div class="hero-copy reveal">
           <div class="eyebrow">${esc(cfg.role || "Multidisciplinary Product Builder")}</div>
           <h1>${esc(cfg.name || "Osagie Peter Uduebor")}</h1>
           <p class="lead">${esc(cfg.bioShort || "")}</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="projects.html">View projects →</a>
-            <a class="btn" href="web-development.html">Website development</a>
+            <a class="btn btn-primary" href="projects.html">Explore selected work →</a>
+            <a class="btn" href="web-development.html">Website &amp; full-stack</a>
             <a class="btn btn-ghost" href="contact.html">Contact</a>
           </div>
           <div class="tagline"><b>Building digital products.</b> Exploring technology. Turning ideas into systems.</div>
           <a class="scroll-cue" href="#selected-work">Scroll to explore</a>
         </div>
-        <div class="reveal portrait" style="text-align:center">
-          <div class="portrait-frame" data-parallax="-6">
-            <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile" style="width:220px;height:220px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);margin:0 auto">
+        <div class="hero-system reveal">
+          <div class="visual-frame" data-parallax="-4">
+            <div class="visual-topline"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
+            <canvas id="system-visual" role="img" aria-label="Animated orbital map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
+            <div class="visual-profile">
+              <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile">
+              <span>INDEPENDENT<br>BUILDER</span>
+            </div>
+            <div class="visual-caption"><span>ONE PRACTICE</span><span>MANY SYSTEMS</span></div>
           </div>
         </div>
       </div>
@@ -65,18 +71,18 @@ function renderHome(c, cfg) {
       </div>
     </div>
 
-    <section style="padding-top:0">
+    <section class="stats-section" style="padding-top:0">
       <div class="wrap">
         <div class="stat-row reveal">
           <div class="stat"><div class="n" data-count="${cats.length}">${cats.length}</div><div class="l">Disciplines represented</div></div>
           <div class="stat"><div class="n" data-count="${projects.length}">${projects.length}</div><div class="l">Documented projects</div></div>
           <div class="stat"><div class="n" data-count="${inProgress}">${inProgress}</div><div class="l">Actively in development</div></div>
-          <div class="stat"><div class="n" data-count="9">9</div><div class="l">Portfolio categories</div></div>
+          <div class="stat"><div class="n" data-count="1">1</div><div class="l">Independent practice</div></div>
         </div>
       </div>
     </section>
 
-    <section id="selected-work">
+    <section id="selected-work" class="work-showcase">
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="eyebrow">Selected work</div><h2>Flagship projects</h2></div>
@@ -88,28 +94,31 @@ function renderHome(c, cfg) {
       </div>
     </section>
 
-    <section style="background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <section class="scope-section" style="background:var(--surface-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
       <div class="wrap">
         <div class="section-head reveal">
           <div><div class="eyebrow">Scope</div><h2>Major areas of work</h2>
           <p>Built around one consistent philosophy: research before reinventing, solve actual problems, and develop systems that operate beyond a demonstration.</p></div>
         </div>
-        <div class="grid grid-3">
-          ${cats.map(cat => `<a class="card reveal" href="projects.html?cat=${encodeURIComponent(cat.key)}" style="text-decoration:none">
-            <h3 style="margin:0 0 6px">${esc(cat.label)}</h3>
-            <p class="muted" style="margin:0">${projects.filter(p => p.categories.includes(cat.key)).length} project(s)</p>
+        <div class="discipline-list">
+          ${cats.map((cat, index) => `<a class="discipline-row reveal" href="projects.html?cat=${encodeURIComponent(cat.key)}">
+            <span class="discipline-number">${String(index + 1).padStart(2, "0")}</span>
+            <span class="discipline-name">${esc(cat.label)}</span>
+            <span class="discipline-count">${projects.filter(p => p.categories.includes(cat.key)).length} ${projects.filter(p => p.categories.includes(cat.key)).length === 1 ? "project" : "projects"}</span>
+            <span class="discipline-arrow">↗</span>
           </a>`).join("")}
         </div>
         ${statusLegend()}
       </div>
     </section>
 
-    <section>
-      <div class="wrap reveal" style="text-align:center;max-width:680px;margin:0 auto">
+    <section class="home-cta">
+      <div class="wrap reveal cta-inner">
+        <div class="eyebrow">The next system</div>
         <h2>Have a system to build?</h2>
-        <p class="muted">From functional websites to AI automation, SaaS, and research infrastructure — explore the work, then get in touch.</p>
-        <div class="hero-actions" style="justify-content:center">
-          <a class="btn btn-accent" href="contact.html">Start a conversation</a>
+        <p>From functional websites to AI automation, SaaS, and research infrastructure — explore the work, then get in touch.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="contact.html">Start a conversation →</a>
           <a class="btn" href="research.html">See the research</a>
         </div>
       </div>

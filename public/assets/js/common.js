@@ -45,23 +45,38 @@ function catColor(key) {
   return CATEGORY_COLORS[key] || "#2E5E4E";
 }
 
-/* Stylized, honest project preview — an abstract UI mockup, not a fake screenshot. */
+/* Original abstract system-study artwork. This is deliberately not a
+   screenshot or a claim about a real interface; it visualizes the project idea. */
 function previewSVG(project) {
   const color = catColor((project.categories && project.categories[0]) || "research");
   const title = (project.title || "Project").toUpperCase();
-  return `<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrative preview for ${title}">
-    <rect width="480" height="300" fill="#FBF9F5"/>
-    <rect x="0" y="0" width="480" height="34" fill="#FFFFFF" stroke="#00000018"/>
-    <circle cx="20" cy="17" r="4" fill="#E2B7B0"/><circle cx="36" cy="17" r="4" fill="#E9D8A6"/><circle cx="52" cy="17" r="4" fill="#A7C9B8"/>
-    <rect x="150" y="11" width="200" height="12" rx="6" fill="#0000000f"/>
-    <rect x="24" y="58" width="150" height="14" rx="7" fill="${color}" opacity="0.85"/>
-    <rect x="24" y="84" width="280" height="9" rx="4.5" fill="#00000014"/>
-    <rect x="24" y="100" width="240" height="9" rx="4.5" fill="#00000010"/>
-    <rect x="24" y="116" width="200" height="9" rx="4.5" fill="#0000000d"/>
-    <rect x="24" y="150" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#00000012"/>
-    <rect x="244" y="150" width="212" height="56" rx="12" fill="#FFFFFF" stroke="#00000012"/>
-    <rect x="244" y="214" width="212" height="56" rx="12" fill="${color}" opacity="0.10" stroke="${color}" stroke-opacity="0.3"/>
-    <text x="244" y="248" font-family="monospace" font-size="11" fill="${color}" letter-spacing="1">${title}</text>
+  const shortTitle = title.length > 28 ? title.slice(0, 26) + "…" : title;
+  const uid = String(project.slug || "project").replace(/[^a-zA-Z0-9_-]/g, "");
+  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract system-study artwork for ${esc(title)}">
+    <defs>
+      <pattern id="grid-${uid}" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#F6F3EE" stroke-opacity="0.055" stroke-width="1"/>
+      </pattern>
+      <radialGradient id="glow-${uid}" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${color}" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="640" height="400" fill="#1B1B1A"/>
+    <rect width="640" height="400" fill="url(#grid-${uid})"/>
+    <circle cx="468" cy="196" r="190" fill="url(#glow-${uid})"/>
+    <circle cx="468" cy="196" r="128" fill="none" stroke="${color}" stroke-opacity="0.65" stroke-width="1.2"/>
+    <circle cx="468" cy="196" r="91" fill="none" stroke="#F6F3EE" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 9"/>
+    <circle cx="468" cy="196" r="48" fill="#1B1B1A" stroke="${color}" stroke-opacity="0.8" stroke-width="1.5"/>
+    <path d="M38 312C142 312 142 112 246 112S350 312 454 312 558 112 622 112" fill="none" stroke="${color}" stroke-opacity="0.7" stroke-width="1.5"/>
+    <path d="M38 338C142 338 142 138 246 138S350 338 454 338 558 138 622 138" fill="none" stroke="#F6F3EE" stroke-opacity="0.13" stroke-width="1"/>
+    <circle cx="246" cy="112" r="5" fill="#B8914F"/>
+    <circle cx="454" cy="312" r="5" fill="${color}"/>
+    <circle cx="468" cy="196" r="6" fill="#F6F3EE"/>
+    <rect x="32" y="30" width="8" height="8" fill="${color}"/>
+    <text x="52" y="39" font-family="monospace" font-size="11" fill="#F6F3EE" letter-spacing="2">${esc(shortTitle)}</text>
+    <text x="32" y="370" font-family="monospace" font-size="10" fill="#F6F3EE" fill-opacity="0.48" letter-spacing="2">CONCEPT / SYSTEM STUDY</text>
+    <text x="608" y="370" text-anchor="end" font-family="monospace" font-size="10" fill="${color}" letter-spacing="2">OU / ${esc(uid.toUpperCase())}</text>
   </svg>`;
 }
 

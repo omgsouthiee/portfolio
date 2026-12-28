@@ -4,7 +4,8 @@ A complete, static, high-performance portfolio site for **Osagie Peter Uduebor**
 multidisciplinary product builder, web developer, and technology researcher.
 
 - **Stack:** Plain HTML + CSS + vanilla JS (no build step, fast, easy to maintain).
-- **Motion:** locally vendored GSAP + ScrollTrigger + Lenis, with reduced-motion and no-GSAP fallbacks. See `THIRD_PARTY_NOTICES.md` for licenses.
+- **Motion:** locally vendored GSAP + ScrollTrigger + Lenis, plus an original pointer-reactive canvas system map on the homepage. Reduced-motion and no-GSAP fallbacks are included. See `THIRD_PARTY_NOTICES.md` for licenses.
+- **Art direction:** cinematic dark/light editorial layouts, oversized typography, original abstract project artwork, and a discipline index. Project previews are explicitly illustrative system studies, not fake screenshots.
 - **Data-driven:** projects, research, scholarships, and skills live in `public/assets/js/data/`.
 - **Admin panel:** `admin.html` lets you edit your name, profile picture, bio, and links.
   Edits persist via a Netlify serverless function + Netlify Blobs (free, no database).
@@ -16,6 +17,9 @@ cd public
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+Use the HTTP server rather than opening `index.html` directly so the configuration and
+animation assets load normally. In Arena, use the **Portfolio preview** live preview.
 
 The admin panel works locally too: edits are saved to `localStorage` and merged on top
 of `config.json`. On Netlify, edits are saved to a Blob and shared across visitors.
