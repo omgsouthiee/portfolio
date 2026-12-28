@@ -43,13 +43,15 @@ function renderHome(c, cfg) {
   const inProgress = projects.filter(p => p.status === "In progress").length;
   const handle = String(cfg.handle || "").trim().replace(/^@/, "");
   const xUrl = cfg.socials && cfg.socials.x ? cfg.socials.x : "";
+  const coverImage = cfg.coverImage || "";
   c.innerHTML = `
     <section class="hero home-hero x-profile-hero">
       <div class="wrap">
         <div class="x-profile-card reveal">
-          <div class="x-profile-cover visual-frame">
+          <div class="x-profile-cover visual-frame${coverImage ? " has-cover-image" : ""}">
+            ${coverImage ? `<img class="x-cover-image" src="${esc(coverImage)}" alt="" aria-hidden="true">` : ""}
             <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated black particle cover representing web, AI, SaaS, healthcare, research, and game development"></canvas>
-            <div class="x-cover-label"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
+            <div class="x-cover-label"><span>${coverImage ? "PROFILE COVER" : "LIVING SYSTEM MAP"}</span><span>${cats.length} DISCIPLINES</span></div>
           </div>
           <div class="x-profile-content">
             <div class="x-profile-topline">

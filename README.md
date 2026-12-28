@@ -53,7 +53,7 @@ Change the default `change-me-please` token before publishing.
 ## Editing content
 
 - **Admin URL:** open `admin.html` from the site (the footer also links to **Admin**). In a local preview, use that footer link or `/admin.html` on your local server; after Netlify deployment use `https://your-site.netlify.app/admin.html`.
-- **Contact information:** update your name, optional X handle, profile picture, bio, location, email, and social links, then enter the admin token and click **Save changes**. Local edits are stored in this browser only; live Netlify edits require the deployed function and `ADMIN_TOKEN`.
+- **Contact information and images:** update your name, optional X handle, profile picture, optional banner/cover image, bio, location, email, and social links, then click **Save changes**. Local edits are stored in this browser only and do not require a token; live Netlify edits require the deployed function and `ADMIN_TOKEN`.
 - **Projects, research, scholarships, skills:** edit the files in
   `public/assets/js/data/`. Each project uses a status of
   `Completed`, `In progress`, `Planned`, or `Exploratory`.

@@ -15,6 +15,7 @@
     "email": "mailto:hello@osagie.dev"
   },
   "profileImage": "assets/images/profile.svg",
+  "coverImage": "",
   "accent": "#000000",
   "updatedAt": null
 }

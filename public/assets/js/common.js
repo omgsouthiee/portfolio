@@ -15,13 +15,20 @@ const STATUS_CLASS = {
 
 async function loadConfig() {
   let cfg = {};
+  window.__CONFIG_API_AVAILABLE = false;
   try {
     const r = await fetch("config.json", { cache: "no-store" });
     if (r.ok) cfg = await r.json();
   } catch (e) {}
   try {
     const r = await fetch("/api/config", { cache: "no-store" });
-    if (r.ok) cfg = Object.assign({}, cfg, await r.json());
+    if (r.ok) {
+      const liveCfg = await r.json();
+      if (liveCfg && typeof liveCfg === "object") {
+        cfg = Object.assign({}, cfg, liveCfg);
+        window.__CONFIG_API_AVAILABLE = true;
+      }
+    }
   } catch (e) {}
   // Local admin override (preview only)
   try {
