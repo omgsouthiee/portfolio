@@ -41,32 +41,44 @@ function renderHome(c, cfg) {
   const featured = projects.filter(p => p.featured);
   const cats = window.CATEGORIES || [];
   const inProgress = projects.filter(p => p.status === "In progress").length;
+  const handle = String(cfg.handle || "").trim().replace(/^@/, "");
+  const xUrl = cfg.socials && cfg.socials.x ? cfg.socials.x : "";
   c.innerHTML = `
-    <section class="hero home-hero">
-      <div class="wrap home-hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">${esc(cfg.role || "Multidisciplinary Product Builder")}</div>
-          <h1>${esc(cfg.name || "Osagie Peter Uduebor")}</h1>
-          <p class="lead">${esc(cfg.bioShort || "")}</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="projects.html">Explore selected work →</a>
-            <a class="btn" href="web-development.html">Website &amp; full-stack</a>
-            <a class="btn btn-ghost" href="contact.html">Contact</a>
+    <section class="hero home-hero x-profile-hero">
+      <div class="wrap">
+        <div class="x-profile-card reveal">
+          <div class="x-profile-cover visual-frame">
+            <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated black particle cover representing web, AI, SaaS, healthcare, research, and game development"></canvas>
+            <div class="x-cover-label"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
           </div>
-          <div class="tagline"><b>Building digital products.</b> Exploring technology. Turning ideas into systems.</div>
-          <a class="scroll-cue" href="#selected-work">Scroll to explore</a>
-        </div>
-        <div class="hero-system reveal">
-          <div class="visual-frame" data-parallax="-4">
-            <div class="visual-topline"><span>LIVING SYSTEM MAP</span><span>${cats.length} DISCIPLINES</span></div>
-            <canvas id="system-visual" data-particle-bubble="hero" role="img" aria-label="Animated monochrome particle map representing web, AI, SaaS, healthcare, research, and game development"></canvas>
-            <div class="visual-profile">
-              <img src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="Profile">
-              <span>INDEPENDENT<br>BUILDER</span>
+          <div class="x-profile-content">
+            <div class="x-profile-topline">
+              <img class="x-profile-avatar" src="${esc(cfg.profileImage || "assets/images/profile.svg")}" alt="${esc(cfg.name || "Osagie Peter Uduebor")} profile picture">
+              <div class="x-profile-actions">
+                <a class="btn btn-primary" href="projects.html">View work</a>
+                <a class="btn" href="contact.html">Contact</a>
+                ${xUrl ? `<a class="btn btn-ghost" href="${esc(xUrl)}" target="_blank" rel="noopener">X profile ↗</a>` : ""}
+              </div>
             </div>
-            <div class="visual-caption"><span>ONE PRACTICE</span><span>MANY SYSTEMS</span></div>
+            <div class="x-profile-identity">
+              <h1 class="x-profile-name">${esc(cfg.name || "Osagie Peter Uduebor")}</h1>
+              <div class="x-profile-handle">${handle ? `@${esc(handle)}` : "Handle not set"}</div>
+              <div class="x-profile-role">${esc(cfg.role || "Independent multidisciplinary builder")}</div>
+              <p class="x-profile-bio">${esc(cfg.bioShort || "")}</p>
+              <div class="x-profile-meta">
+                ${cfg.location ? `<span>${esc(cfg.location)}</span>` : ""}
+                ${cfg.email ? `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>` : ""}
+              </div>
+              <div class="x-profile-tagline">${esc(cfg.tagline || "Building digital products. Exploring technology. Turning ideas into systems.")}</div>
+            </div>
+            <div class="x-profile-stats" aria-label="Portfolio statistics">
+              <span><b>${cats.length}</b> disciplines</span>
+              <span><b>${projects.length}</b> projects</span>
+              <span><b>${inProgress}</b> in progress</span>
+            </div>
           </div>
         </div>
+        <a class="scroll-cue" href="#selected-work">Scroll to explore</a>
       </div>
     </section>
 

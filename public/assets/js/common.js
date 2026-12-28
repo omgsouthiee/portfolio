@@ -21,7 +21,7 @@ async function loadConfig() {
   } catch (e) {}
   try {
     const r = await fetch("/api/config", { cache: "no-store" });
-    if (r.ok) cfg = await r.json();
+    if (r.ok) cfg = Object.assign({}, cfg, await r.json());
   } catch (e) {}
   // Local admin override (preview only)
   try {

@@ -26,6 +26,7 @@
         </div>
 
         <div class="field"><label>Full name</label><input id="f-name" value="${esc(cfg.name||"")}"></div>
+        <div class="field"><label>X handle (optional)</label><input id="f-handle" value="${esc(cfg.handle||"")}" placeholder="@username"><div class="hint">Shown in the opening profile. Leave blank if you do not have an X handle.</div></div>
         <div class="field"><label>Wordmark (header)</label><input id="f-wordmark" value="${esc(cfg.wordmark||"")}"></div>
         <div class="field"><label>Role / positioning</label><input id="f-role" value="${esc(cfg.role||"")}"></div>
         <div class="field"><label>Tagline</label><input id="f-tagline" value="${esc(cfg.tagline||"")}"></div>
@@ -72,6 +73,7 @@
   function collect() {
     return {
       name: document.getElementById("f-name").value,
+      handle: document.getElementById("f-handle").value,
       wordmark: document.getElementById("f-wordmark").value,
       role: document.getElementById("f-role").value,
       tagline: document.getElementById("f-tagline").value,
