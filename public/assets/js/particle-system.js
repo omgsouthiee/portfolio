@@ -8,8 +8,8 @@
 (function () {
   "use strict";
 
-  const PARTICLE = "255,255,255";
-  const WHITE = "255,255,255";
+  const PARTICLE = "0,0,0";
+  const INK = "0,0,0";
   const motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   let reducedMotion = !!(motionQuery && motionQuery.matches);
   const fields = new Set();
@@ -158,15 +158,22 @@
 
       if (this.options.core) {
         const coreRadius = minSize * 0.105;
+        // Clear the core so the white page shows through; the graphic itself
+        // remains black rather than introducing a white filled shape.
+        context.save();
+        context.globalCompositeOperation = "destination-out";
         context.beginPath();
         context.arc(cx, cy, coreRadius, 0, Math.PI * 2);
-        context.fillStyle = "rgba(5,5,5,0.88)";
+        context.fillStyle = "#000000";
         context.fill();
+        context.restore();
+        context.beginPath();
+        context.arc(cx, cy, coreRadius, 0, Math.PI * 2);
         context.strokeStyle = `rgba(${PARTICLE},0.72)`;
         context.lineWidth = 1.2;
         context.stroke();
         context.textAlign = "center";
-        context.fillStyle = `rgba(${WHITE},0.92)`;
+        context.fillStyle = `rgba(${INK},0.92)`;
         context.font = `${Math.max(20, coreRadius * 0.72)}px Georgia, serif`;
         context.fillText("OU", cx, cy + coreRadius * 0.14);
       }

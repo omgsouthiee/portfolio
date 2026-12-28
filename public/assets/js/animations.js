@@ -137,8 +137,8 @@
       window.addEventListener("mousemove", (event) => {
         dotX(event.clientX); dotY(event.clientY); ringX(event.clientX); ringY(event.clientY);
       }, { passive: true });
-      const grow = () => window.gsap.to(ring, { scale: 1.8, borderColor: "#FFFFFF", duration: 0.25 });
-      const shrink = () => window.gsap.to(ring, { scale: 1, borderColor: "rgba(255,255,255,.55)", duration: 0.25 });
+      const grow = () => window.gsap.to(ring, { scale: 1.8, borderColor: "#000000", duration: 0.25 });
+      const shrink = () => window.gsap.to(ring, { scale: 1, borderColor: "rgba(0,0,0,.55)", duration: 0.25 });
       document.querySelectorAll("a, button, .card, input, textarea").forEach((el) => {
         el.addEventListener("mouseenter", grow);
         el.addEventListener("mouseleave", shrink);

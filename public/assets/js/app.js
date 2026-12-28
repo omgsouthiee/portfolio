@@ -499,7 +499,7 @@ function renderScholarship(c, cfg) {
 (async function () {
   const cfg = await loadConfig();
   window.__CFG = cfg;
-  // The art direction is intentionally fixed to monochrome.
+  // The art direction is intentionally fixed to white with black text and motion graphics.
   const page = document.body.getAttribute("data-page");
   injectHeader(page);
   injectFooter();

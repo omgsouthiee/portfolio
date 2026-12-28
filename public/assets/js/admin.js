@@ -96,8 +96,8 @@
   }
   function setStatus(msg, ok) {
     const s = document.getElementById("status");
-    s.style.display = "block"; s.style.borderColor = ok ? "#FFFFFF" : "#F5F5F5";
-    s.style.background = "#0B0B0B"; s.style.color = ok ? "#FFFFFF" : "#F5F5F5";
+    s.style.display = "block"; s.style.borderColor = "#000000";
+    s.style.background = "#FFFFFF"; s.style.color = "#000000";
     s.textContent = msg;
   }
 
