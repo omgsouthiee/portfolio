@@ -396,3 +396,19 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 .profile-body .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 22px; }
 .profile-links a { padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Work list and motion tuning */
+.work-list { padding-block: 24px 64px; }
+.work-list h2 { font-size: 1.5rem; margin: 0 0 16px; }
+.spotlight { position: relative; border-top: 1px solid var(--line); padding: 22px 12px; overflow: hidden; }
+.spotlight::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(240px circle at var(--x) var(--y), rgba(0,0,0,.08), transparent 70%); transition: opacity 180ms cubic-bezier(.2,0,0,1); }
+.spotlight:hover::before, .spotlight:focus-within::before { opacity: 1; }
+.spotlight h3 { font-size: 1.35rem; margin: 0; }
+.spotlight p { margin: 8px 0; max-width: 62ch; line-height: 1.6; }
+.spotlight small { display: block; color: var(--muted); }
+.spotlight > a { display: inline-block; margin-top: 10px; text-decoration: underline; position: relative; }
+.filter-chips .chip { position: relative; isolation: isolate; }
+.filter-chips .chip.active { background: transparent; color: var(--paper); }
+.chip > span:not(.chip-slide) { position: relative; z-index: 1; }
+.chip-slide { position: absolute; inset: 0; border-radius: inherit; background: var(--ink); }
+.projects-page .page-hero number-flow { vertical-align: baseline; line-height: 1; }

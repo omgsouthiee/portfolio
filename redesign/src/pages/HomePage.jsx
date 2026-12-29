@@ -1,12 +1,8 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "../components/affectui/Button";
-import { Marquee } from "../components/magicui/Marquee";
-import NumberFlowNumber from "../components/NumberFlowNumber";
-import ProjectCard from "../components/ProjectCard";
-import ProjectModalHost from "../components/ProjectModal";
 import { MotionDisclosure } from "../components/OriginalPrimitives";
+import SpotlightCard from "../components/SpotlightCard";
 import { usePortfolioConfig } from "../ConfigContext";
 import { data } from "../data";
 import { easeOut } from "../motion";
@@ -15,8 +11,6 @@ export default function HomePage() {
   const { config } = usePortfolioConfig();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const [selectedProject, setSelectedProject] = useState(null);
-  const inProgress = data.projects.filter((project) => project.status === "In progress").length;
   const featured = data.projects.filter((project) => project.featured).slice(0, 3);
   const profileSrc = config.profileImage?.startsWith("/") ? config.profileImage : `/${config.profileImage || "assets/images/profile.svg"}`;
   const socialLinks = [
@@ -25,12 +19,6 @@ export default function HomePage() {
     { label: "WhatsApp", href: config.socials.whatsapp },
     { label: "Email", href: config.socials.email },
   ].filter((link) => link.href);
-  const stats = [
-    { value: data.categories.length, label: "Disciplines represented" },
-    { value: data.projects.length, label: "Documented projects" },
-    { value: inProgress, label: "Actively in development" },
-    { value: 1, label: "Independent practice" },
-  ];
 
   return (
     <main className="home-page">
@@ -46,7 +34,7 @@ export default function HomePage() {
             transition={{ duration: 0.8, ease: easeOut }}
           >{config.name}</motion.h1>
           <p className="profile-handle">@{config.handle.replace(/^@/, "")} in {config.location}</p>
-          <p className="profile-bio">{config.bioShort}</p>
+          <p className="profile-bio">I design and build digital products.</p>
           <div className="hero-actions">
             <Button variant="primary" size="lg" onClick={() => navigate("/projects")}>See my work</Button>
             <Button variant="secondary" size="lg" onClick={() => navigate("/contact")}>Contact me</Button>
@@ -57,33 +45,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="stats-band" aria-label="Portfolio statistics">
-        <div className="container stats-grid">
-          {stats.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <div className="stat-number"><NumberFlowNumber value={stat.value} label={stat.label} /></div>
-              <div className="stat-label">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="ticker" aria-label="Disciplines">
-        <Marquee pauseOnHover repeat={2}>
-          {data.categories.map((category) => (
-            <span className="ticker-item" key={category.key}>{category.label}<span aria-hidden="true">✳</span></span>
-          ))}
-        </Marquee>
-      </div>
-
-      <section className="section container">
-        <div className="section-heading">
-          <div><span className="eyebrow">Selected systems</span><h2>Work with a point of view.</h2></div>
-          <Link className="text-link" to="/projects">View all projects <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className="project-grid featured-grid">
-          {featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} onOpen={setSelectedProject} />)}
-        </div>
+      <section className="container work-list" aria-labelledby="work-title">
+        <h2 id="work-title">What I&rsquo;m building</h2>
+        {featured.map((project, index) => (
+          <motion.div key={project.slug} initial={reducedMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.07, ease: easeOut }}>
+            <SpotlightCard>
+              <h3><Link to={`/project/${project.slug}`}>{project.title}</Link></h3>
+              <p>{project.summary}</p>
+              <small>{project.status}, {project.year}</small>
+              {project.slug === "merit" && <a href="https://merit-olive.vercel.app" target="_blank" rel="noreferrer">Open the live site</a>}
+            </SpotlightCard>
+          </motion.div>
+        ))}
+        <Link className="text-link" to="/projects">All {data.projects.length} projects</Link>
       </section>
 
       <section className="section container practice-section">
@@ -109,7 +83,6 @@ export default function HomePage() {
         <h2>Bring me the problem,<br />not just the brief.</h2>
         <Link className="button-link" to="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
       </section>
-      <ProjectModalHost project={selectedProject} onClose={() => setSelectedProject(null)} />
     </main>
   );
 }
