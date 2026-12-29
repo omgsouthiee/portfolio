@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import LiquidGlass from "liquid-glass-react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "../components/affectui/Button";
 import { Marquee } from "../components/magicui/Marquee";
-import ParticleField from "../components/ParticleField";
 import NumberFlowNumber from "../components/NumberFlowNumber";
 import ProjectCard from "../components/ProjectCard";
 import ProjectModalHost from "../components/ProjectModal";
-import { MotionDisclosure, OrbitMark } from "../components/OriginalPrimitives";
+import { MotionDisclosure } from "../components/OriginalPrimitives";
 import { usePortfolioConfig } from "../ConfigContext";
 import { data } from "../data";
 import { easeOut } from "../motion";
@@ -36,74 +34,26 @@ export default function HomePage() {
 
   return (
     <main className="home-page">
-      <section className="hero-section">
-        <ParticleField className="hero-particles" />
-        <div className="container hero-grid">
-          <motion.div
-            className="hero-copy"
-            initial={reducedMotion ? false : { opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.7, ease: easeOut }}
-          >
-            <span className="eyebrow">Independent practice / {config.location}</span>
-            <h1>Ideas, built into <em>systems.</em></h1>
-            <p className="hero-intro">{config.tagline}</p>
-            <p className="hero-bio">{config.bioShort}</p>
-            <div className="hero-actions">
-              <Button variant="primary" size="lg" onClick={() => navigate("/projects")} iconRight={<span aria-hidden="true">↗</span>}>
-                Explore the work
-              </Button>
-              <Button variant="secondary" size="lg" onClick={() => navigate("/contact")}>
-                Start a conversation
-              </Button>
-            </div>
-            <div className="hero-meta">
-              <span>{config.handle ? `@${config.handle.replace(/^@/, "")}` : "Independent builder"}</span>
-              <span>{config.role.split(" · ")[0]}</span>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="hero-visual"
-            initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.85, delay: reducedMotion ? 0 : 0.12, ease: easeOut }}
-          >
-            <OrbitMark>
-              <img src={profileSrc} alt="Osagie Peter Uduebor" />
-            </OrbitMark>
-            <div className="profile-glass-wrap">
-            <LiquidGlass
-              className="profile-glass"
-              overLight
-              displacementScale={18}
-              blurAmount={0.035}
-              saturation={100}
-              aberrationIntensity={0}
-              elasticity={0.12}
-              cornerRadius={26}
-              padding="0"
-              style={{ background: "rgba(255,255,255,0.78)", color: "#000" }}
-            >
-              <div className="profile-glass-inner">
-                <div className="profile-glass-heading">
-                  <span className="eyebrow">Living system map</span>
-                  <span className="status-pill">Independent</span>
-                </div>
-                <h2>{config.name}</h2>
-                <p>{config.role}</p>
-                <div className="profile-location">{config.location}</div>
-                <div className="profile-socials">
-                  {socialLinks.map((link) => <a key={link.label} href={link.href} target={link.label === "Email" ? undefined : "_blank"} rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>)}
-                </div>
-              </div>
-            </LiquidGlass>
-            </div>
-          </motion.div>
+      <section className="profile-hero">
+        <div className="profile-banner">
+          <img src={`/${(config.coverImage || "assets/images/banner.jpg").replace(/^\//, "")}`} alt="Title card reading The Stringer" />
         </div>
-        <div className="container hero-footnote">
-          <span className="scroll-cue"><span aria-hidden="true">↓</span> Scroll to explore</span>
-          <span>Research · Design · Development</span>
+        <div className="container profile-body">
+          <img className="profile-avatar" src={profileSrc} alt={config.name} />
+          <motion.h1
+            initial={reducedMotion ? false : { opacity: 0, filter: "blur(10px)" }}
+            animate={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, ease: easeOut }}
+          >{config.name}</motion.h1>
+          <p className="profile-handle">@{config.handle.replace(/^@/, "")} in {config.location}</p>
+          <p className="profile-bio">{config.bioShort}</p>
+          <div className="hero-actions">
+            <Button variant="primary" size="lg" onClick={() => navigate("/projects")}>See my work</Button>
+            <Button variant="secondary" size="lg" onClick={() => navigate("/contact")}>Contact me</Button>
+          </div>
+          <nav className="profile-links" aria-label="Social links">
+            {socialLinks.map((link) => <a key={link.label} href={link.href} target={link.label === "Email" ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}
+          </nav>
         </div>
       </section>
 

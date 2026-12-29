@@ -18,8 +18,8 @@ export const data = {
       "linkedin": "",
       "email": "mailto:osagieuduebor6@gmail.com"
     },
-    "profileImage": "assets/images/profile.svg",
-    "coverImage": "",
+    "profileImage": "assets/images/avatar.jpg",
+    "coverImage": "assets/images/banner.jpg",
     "accent": "#000000",
     "updatedAt": null
   },
