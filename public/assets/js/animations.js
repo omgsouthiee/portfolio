@@ -195,6 +195,8 @@
     },
 
     _reveals() {
+      // Motion owns scroll reveals when its browser build is available.
+      if (window.Motion && typeof window.Motion.inView === "function") return;
       if (!hasScrollTrigger()) {
         window.gsap.to(".reveal", { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power3.out" });
         return;
@@ -216,7 +218,7 @@
     },
 
     _counters() {
-      window.gsap.utils.toArray("[data-count]").forEach((el) => {
+      window.gsap.utils.toArray("[data-count]:not([data-number-flow])").forEach((el) => {
         const end = parseFloat(el.getAttribute("data-count")) || 0;
         const suffix = el.getAttribute("data-suffix") || "";
         const render = (value) => { el.textContent = Math.round(value) + suffix; };

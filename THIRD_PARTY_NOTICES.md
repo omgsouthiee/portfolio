@@ -8,9 +8,15 @@ animations also work when the in-app preview has no external network access.
 | GSAP | 3.12.5 | Copyright GreenSock. Standard license: https://gsap.com/standard-license |
 | ScrollTrigger | 3.12.5 | Copyright GreenSock. Standard license: https://gsap.com/standard-license |
 | Lenis | 1.1.14 | MIT License, Copyright (c) 2024 darkroom.engineering. https://github.com/darkroomengineering/lenis |
+| Motion | 15.0.3 | MIT License, Copyright (c) 2024 Motion B.V. https://github.com/motiondivision/motion |
+| NumberFlow | 0.6.2 | MIT License, Copyright (c) 2024 Maxwell Barvian. https://github.com/barvian/number-flow |
+| bezier-easing | 3.2.0 | MIT License, Copyright (c) 2014 Gaëtan Renaudeau. https://github.com/gre/bezier-easing |
 
 GSAP and ScrollTrigger are not identified here as MIT-licensed; their original license
 headers are preserved in the vendored files. Lenis is MIT-licensed open-source software.
+Motion, NumberFlow, and bezier-easing are also MIT-licensed. Their complete license texts
+are vendored beside the browser files as `motion-LICENSE.md`, `number-flow-LICENSE.md`,
+and `bezier-easing-LICENSE` in `public/assets/js/vendor/`.
 
 ### Lenis MIT License
 

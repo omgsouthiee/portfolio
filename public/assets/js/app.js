@@ -97,10 +97,10 @@ function renderHome(c, cfg) {
     <section class="stats-section" style="padding-top:0">
       <div class="wrap">
         <div class="stat-row reveal">
-          <div class="stat"><div class="n" data-count="${cats.length}">${cats.length}</div><div class="l">Disciplines represented</div></div>
-          <div class="stat"><div class="n" data-count="${projects.length}">${projects.length}</div><div class="l">Documented projects</div></div>
-          <div class="stat"><div class="n" data-count="${inProgress}">${inProgress}</div><div class="l">Actively in development</div></div>
-          <div class="stat"><div class="n" data-count="1">1</div><div class="l">Independent practice</div></div>
+          <div class="stat"><div class="n" data-count="${cats.length}" data-number-flow><number-flow>${cats.length}</number-flow></div><div class="l">Disciplines represented</div></div>
+          <div class="stat"><div class="n" data-count="${projects.length}" data-number-flow><number-flow>${projects.length}</number-flow></div><div class="l">Documented projects</div></div>
+          <div class="stat"><div class="n" data-count="${inProgress}" data-number-flow><number-flow>${inProgress}</number-flow></div><div class="l">Actively in development</div></div>
+          <div class="stat"><div class="n" data-count="1" data-number-flow><number-flow>1</number-flow></div><div class="l">Independent practice</div></div>
         </div>
       </div>
     </section>
