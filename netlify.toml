@@ -1,10 +1,13 @@
 # Netlify configuration for the Osagie Uduebor portfolio
-# Deploy: connect this repository to Netlify, or drag the /public folder into a new site.
+# Deploy: connect this repository to Netlify.
 
 [build]
-  # Static site — no build step required.
-  publish = "public"
-  command = "echo 'static site — no build step'"
+  # React/Vite redesign. To roll back: publish = "public" and remove the .html redirects below.
+  command = "npm ci --prefix redesign && npm run build --prefix redesign"
+  publish = "redesign/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
@@ -25,3 +28,63 @@
   for = "/admin.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+# Old page address
+[[redirects]]
+  from = "/about.html"
+  to = "/#/about"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/projects.html"
+  to = "/#/projects"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/project.html"
+  to = "/#/projects"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/research.html"
+  to = "/#/research"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/skills.html"
+  to = "/#/skills"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/contact.html"
+  to = "/#/contact"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/products.html"
+  to = "/#/products"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/web-development.html"
+  to = "/#/web-development"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/scholarship-tracker.html"
+  to = "/#/scholarship-tracker"
+  status = 301
+
+# Old page address
+[[redirects]]
+  from = "/admin.html"
+  to = "/#/admin"
+  status = 301

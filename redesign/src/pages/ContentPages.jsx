@@ -204,7 +204,7 @@ export function AdminPage() {
             {imageInput("Profile image", "profileImage", form, setForm)}
             {imageInput("Banner / cover image", "coverImage", form, setForm)}
           </div>
-          <div className="admin-actions"><button className="button-link" type="submit">Save local changes</button>{saved && <span role="status">Saved in this browser.</span>}<a className="text-link" href="/admin.html">Open legacy admin</a></div>
+          <div className="admin-actions"><button className="button-link" type="submit">Save local changes</button>{saved && <span role="status">Saved in this browser.</span>}</div>
         </form>
         <aside className="admin-preview"><span className="eyebrow">Preview</span><img src={profileSource(form.profileImage)} alt="Profile preview" />{form.coverImage && <img className="cover-preview" src={profileSource(form.coverImage)} alt="Banner preview" />}<h2>{form.name}</h2><p>{form.role}</p></aside>
       </section>
