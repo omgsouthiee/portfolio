@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import TileArt from "../components/TileArt";
 import Stage from "../components/Stage";
 import { usePortfolioConfig } from "../ConfigContext";
 import { data } from "../data";
@@ -39,7 +40,7 @@ export default function HomePage() {
           <article key={p.slug}>
             <h3><Link to={`/project/${p.slug}`}>{p.title}</Link></h3>
             <p>{p.summary}</p>
-            <div className="rail">{p.tags.map((tag, i) => <div key={tag} className={`tile tile-${i % 3}`}>{tag}</div>)}</div>
+            <div className="rail">{p.tags.map((tag, i) => <figure key={tag} className={`shot shot-${i % 3}`}><TileArt name={tag} /><figcaption>{tag}</figcaption></figure>)}</div>
           </article>
         ))}
         <p><Link to="/projects">All {data.projects.length} projects</Link></p>

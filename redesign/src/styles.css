@@ -436,37 +436,11 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 .light h3 { margin-bottom: 0; }
 .light article p { color: #6b6b6b; line-height: 1.5; }
 .rail { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-.tile { flex: 0 0 82%; aspect-ratio: 4/3; border-radius: 22px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; gap: 6px; }
-.tile strong { font-size: 2.4rem; line-height: 1; letter-spacing: -.04em; }
-.tile-0 { background: linear-gradient(160deg, #3b2a4a, #d9a7b0); color: #fff; }
-.tile-1 { background: repeating-radial-gradient(circle at 85% 10%, #0f3d2e 0 18px, #155c43 18px 36px); color: #fff; }
-.tile-2 { background: conic-gradient(from 200deg at 70% 30%, #101828, #3457d5, #a9cbe6, #101828); color: #fff; }
-.plain { border: 1px solid #e6e6e6; font-size: 1.15rem; }
-.ends { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 72px; text-decoration: underline; }
-/* Stage home */
-body:has(.stage) header { filter: invert(1); }
-.stage { position: relative; height: calc(100svh - 66px); min-height: 520px; background: radial-gradient(circle at 50% 40%, #1b2533, #030406 70%); color: #fff; overflow: hidden; touch-action: pan-y; user-select: none; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage h1 { position: relative; margin: 0; padding: 24px 18px; font-family: var(--sans); font-size: clamp(2.8rem, 13vw, 7rem); line-height: .95; letter-spacing: -.05em; color: #fff; pointer-events: none; animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } }
-.stage-foot { position: absolute; left: 18px; right: 18px; bottom: 20px; }
-.stage-foot p { max-width: 44ch; margin: 0 0 14px; line-height: 1.45; }
-.stage-foot div { display: flex; justify-content: space-between; align-items: center; font: 12px ui-monospace, monospace; letter-spacing: .15em; }
-.stage-foot button { width: 48px; height: 48px; background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; font-size: 20px; }
-.loader { position: absolute; inset: 0; background: #000; display: flex; align-items: flex-end; padding: 24px; font: 300 56px var(--sans); }
-.loader i { position: absolute; left: 0; bottom: 0; height: 3px; background: #c8ff4a; }
-.intro { padding-block: 72px 48px; }
-.intro img { width: 96px; height: 96px; border-radius: 24px; object-fit: cover; transform: rotate(-5deg); }
-.intro h2 { font-family: var(--sans); font-size: clamp(2.2rem, 9vw, 4.5rem); line-height: 1.05; letter-spacing: -.04em; margin: 28px 0 0; }
-.works > h2, .closing h2 { font-family: var(--sans); letter-spacing: -.03em; }
-.works article { margin-top: 40px; }
-.works h3 { margin: 0; }
-.works article p { color: var(--muted); max-width: 56ch; line-height: 1.5; }
-.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-.tile { flex: 0 0 72%; max-width: 340px; aspect-ratio: 4/3; scroll-snap-align: start; border-radius: 18px; display: flex; align-items: flex-end; padding: 18px; font-size: 1.7rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
-.tile-0 { background: #0b0d12; color: #fff; }
-.tile-1 { background: linear-gradient(160deg, #a9cbe6, #e9d3e4); color: #0b0d12; }
-.tile-2 { background: #f1f1ee; color: #0b0d12; }
+.shot { position: relative; flex: 0 0 72%; max-width: 340px; aspect-ratio: 4/3; margin: 0; overflow: hidden; scroll-snap-align: start; border-radius: 18px; }
+.shot svg { display: block; width: 100%; height: 100%; }
+.shot figcaption { position: absolute; left: 18px; bottom: 14px; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+.shot-0 { background: #0b0d12; color: #fff; }
+.shot-1 { background: linear-gradient(160deg, #a9cbe6, #e9d3e4); color: #0b0d12; }
+.shot-2 { background: #f1f1ee; color: #0b0d12; }
 .band { display: block; width: 100%; aspect-ratio: 16/9; max-height: 420px; object-fit: cover; margin-top: 56px; }
 .closing { padding-block: 56px 72px; }
-.rail .tile { justify-content: flex-start; text-align: left; }
