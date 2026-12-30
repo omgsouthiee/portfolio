@@ -1,87 +1,53 @@
-import { Link, useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
-import { Button } from "../components/affectui/Button";
-import { MotionDisclosure } from "../components/OriginalPrimitives";
-import SpotlightCard from "../components/SpotlightCard";
+import { useRef } from "react";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import Stage from "../components/Stage";
 import { usePortfolioConfig } from "../ConfigContext";
 import { data } from "../data";
-import { easeOut } from "../motion";
+
+const picks = [
+  ["dusk-and-dew", ["Storefront", "Inventory", "Customer accounts", "Founder Console"]],
+  ["merit", ["Customer feedback", "Reviews", "Privacy first", "In pilot"]],
+  ["syncral", ["AI-assisted content", "Publishing", "Automation"]]
+];
+
+function Word({ children, progress, range }) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
+  return <motion.span style={{ opacity }}>{children} </motion.span>;
+}
 
 export default function HomePage() {
   const { config } = usePortfolioConfig();
-  const navigate = useNavigate();
-  const reducedMotion = useReducedMotion();
-  const featured = data.projects.filter((project) => project.featured).slice(0, 3);
-  const profileSrc = config.profileImage?.startsWith("/") ? config.profileImage : `/${config.profileImage || "assets/images/profile.svg"}`;
-  const socialLinks = [
-    { label: "X", href: config.socials.x },
-    { label: "Telegram", href: config.socials.telegram },
-    { label: "WhatsApp", href: config.socials.whatsapp },
-    { label: "Email", href: config.socials.email },
-  ].filter((link) => link.href);
+  const reduced = useReducedMotion();
+  const line = useRef(null);
+  const { scrollYProgress } = useScroll({ target: line, offset: ["start 0.9", "start 0.3"] });
+  const words = `I’m ${config.name.split(" ")[0]}. I design and build digital products.`.split(" ");
+  const src = (value) => `/${value.replace(/^\//, "")}`;
+  const work = picks.map(([slug, tags]) => ({ ...data.projects.find((p) => p.slug === slug), tags }));
+  const slides = [{ title: "Built to be used.", text: `${config.name}, designing and building digital products in ${config.location}.` }, ...work.map((p) => ({ title: p.title, text: p.summary }))];
 
   return (
-    <main className="home-page">
-      <section className="profile-hero">
-        <div className="profile-banner">
-          <img src={`/${(config.coverImage || "assets/images/banner.jpg").replace(/^\//, "")}`} alt="Title card reading The Stringer" />
-        </div>
-        <div className="container profile-body">
-          <img className="profile-avatar" src={profileSrc} alt={config.name} />
-          <motion.h1
-            initial={reducedMotion ? false : { opacity: 0, filter: "blur(10px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: easeOut }}
-          >{config.name}</motion.h1>
-          <p className="profile-handle">@{config.handle.replace(/^@/, "")} in {config.location}</p>
-          <p className="profile-bio">I design and build digital products.</p>
-          <div className="hero-actions">
-            <Button variant="primary" size="lg" onClick={() => navigate("/projects")}>See my work</Button>
-            <Button variant="secondary" size="lg" onClick={() => navigate("/contact")}>Contact me</Button>
-          </div>
-          <nav className="profile-links" aria-label="Social links">
-            {socialLinks.map((link) => <a key={link.label} href={link.href} target={link.label === "Email" ? undefined : "_blank"} rel="noreferrer">{link.label}</a>)}
-          </nav>
-        </div>
+    <main>
+      <Stage slides={slides} reduced={reduced} />
+      <section className="intro container">
+        <img src={src(config.profileImage || "assets/images/avatar.jpg")} alt={config.name} />
+        <h2 ref={line}>{words.map((word, i) => reduced ? `${word} ` : <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>{word}</Word>)}</h2>
       </section>
-
-      <section className="container work-list" aria-labelledby="work-title">
-        <h2 id="work-title">What I&rsquo;m building</h2>
-        {featured.map((project, index) => (
-          <motion.div key={project.slug} initial={reducedMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: index * 0.07, ease: easeOut }}>
-            <SpotlightCard>
-              <h3><Link to={`/project/${project.slug}`}>{project.title}</Link></h3>
-              <p>{project.summary}</p>
-              <small>{project.status}, {project.year}</small>
-              {project.slug === "merit" && <a href="https://merit-olive.vercel.app" target="_blank" rel="noreferrer">Open the live site</a>}
-            </SpotlightCard>
-          </motion.div>
+      <section className="container works">
+        <h2>Projects &amp; Work.</h2>
+        {work.map((p) => (
+          <article key={p.slug}>
+            <h3><Link to={`/project/${p.slug}`}>{p.title}</Link></h3>
+            <p>{p.summary}</p>
+            <div className="rail">{p.tags.map((tag, i) => <div key={tag} className={`tile tile-${i % 3}`}>{tag}</div>)}</div>
+          </article>
         ))}
-        <Link className="text-link" to="/projects">All {data.projects.length} projects</Link>
+        <p><Link to="/projects">All {data.projects.length} projects</Link></p>
       </section>
-
-      <section className="section container practice-section">
-        <div className="section-heading">
-          <div><span className="eyebrow">How I work</span><h2>Evidence before embellishment.</h2></div>
-          <p>Research, architecture, and implementation move together.</p>
-        </div>
-        <div className="disclosure-list">
-          <MotionDisclosure title="Research before reinvention" eyebrow="01 / Discover" defaultOpen>
-            <p>{config.bioLong}</p>
-          </MotionDisclosure>
-          <MotionDisclosure title="Systems beyond a demo" eyebrow="02 / Build">
-            <p>Every project study separates implemented capabilities from research, proposed architecture, and future roadmap items.</p>
-          </MotionDisclosure>
-          <MotionDisclosure title="Open-source intelligence" eyebrow="03 / Evaluate">
-            <p>{data.atlasResearch.intro}</p>
-          </MotionDisclosure>
-        </div>
-      </section>
-
-      <section className="container closing-cta">
-        <span className="eyebrow">Start a conversation</span>
-        <h2>Bring me the problem,<br />not just the brief.</h2>
-        <Link className="button-link" to="/contact">Get in touch <span aria-hidden="true">↗</span></Link>
+      <img className="band" src={src(config.coverImage || "assets/images/banner.jpg")} alt="Title card reading The Stringer" />
+      <section className="container closing">
+        <h2>Have something to build?</h2>
+        <Link to="/contact">Contact me</Link>
       </section>
     </main>
   );
