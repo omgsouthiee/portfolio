@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { easeSlide } from "../motion";
+import { createGel } from "./gel";
 
-const N = 2400, TAU = Math.PI * 2;
+const N = 7000, TAU = Math.PI * 2;
 const r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
 const shapes = [
   (i) => { const y = 1 - (2 * i) / N, a = i * 2.39996, s = Math.sqrt(1 - y * y); return [Math.cos(a) * s, y, Math.sin(a) * s]; },
@@ -12,7 +13,7 @@ const shapes = [
 ];
 
 export default function Stage({ slides, reduced }) {
-  const canvas = useRef(null), target = useRef(0), spin = useRef(0), start = useRef(null);
+  const canvas = useRef(null), target = useRef(0), spin = useRef(0), start = useRef(null), touch = useRef(null);
   const [index, setIndex] = useState(0), [load, setLoad] = useState(reduced ? 100 : 0);
   const go = (step) => setIndex((v) => { const n = (v + step + slides.length) % slides.length; target.current = n; return n; });
 
@@ -23,40 +24,58 @@ export default function Stage({ slides, reduced }) {
   }, [load]);
 
   useEffect(() => {
-    const c = canvas.current, g = c.getContext("2d");
-    const pts = Array.from({ length: N }, (_, i) => shapes[0](i).map((v) => v * (reduced ? 1 : 1 + r(i, 9) * 4)));
+    const c = canvas.current, draw = createGel(c);
+    if (!draw) return undefined;
+    const base = Array.from({ length: shapes.length }, (_, k) => Array.from({ length: N }, (__, i) => shapes[k](i)));
+    const pts = base[0].map((p, i) => p.map((v) => v * (reduced ? 1 : 1 + r(i, 9) * 3)));
+    const out = new Float32Array(N * 2);
     let from = pts.map((p) => [...p]), shown = -1, t0 = 0, frame;
-    const draw = (now) => {
-      const d = Math.min(window.devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
-      if (c.width !== w * d) { c.width = w * d; c.height = h * d; }
-      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+    const tick = (now) => {
+      frame = requestAnimationFrame(tick);
+      if (c.getBoundingClientRect().bottom < 0) return;
       if (shown !== target.current) { from = pts.map((p) => [...p]); shown = target.current; t0 = now; }
-      const cx = w / 2, cy = h * 0.46, size = Math.min(w * 0.36, h * 0.24);
-      g.strokeStyle = "rgba(150,180,220,.14)"; g.beginPath();
-      for (let k = -6; k <= 6; k++) { g.moveTo(cx + k * 18, h * 0.66); g.lineTo(cx + k * 110, h); }
-      for (let k = 0; k < 6; k++) { const y = h * 0.66 + (k * k * h) / 90; g.moveTo(0, y); g.lineTo(w, y); }
-      g.stroke();
-      const a = reduced ? 0.5 : now / 5200 + spin.current;
+      const cw = c.clientWidth, ch = c.clientHeight, res = 0.8;
+      const size = Math.min(cw * 0.34, ch * 0.23), cy = ch * 0.46;
+      const time = reduced ? 0 : now / 1000, a = reduced ? 0.5 : time * 0.19 + spin.current;
+      const cos = Math.cos(a), sin = Math.sin(a), shape = shown % shapes.length, wild = shape === 0 ? 1 : 0.4;
+      const reach = [0, 1, 2].map((k) => { const u = time * (0.5 + k * 0.17) + k * 2.1; return [Math.cos(u), Math.sin(u * 1.3), Math.max(0, Math.sin(u * 1.9))]; });
+      const finger = touch.current;
       for (let i = 0; i < N; i++) {
-        const to = shapes[shown % shapes.length](i), p = pts[i];
-        const t = reduced ? 1 : Math.max(0, Math.min(1, (now - t0 - r(i, 7) * 500) / 1100)), e = easeSlide(t), burst = Math.sin(Math.PI * t) * 0.35;
+        const p = pts[i], to = base[shape][i];
+        const t = reduced ? 1 : Math.max(0, Math.min(1, (now - t0 - r(i, 7) * 450) / 1100)), e = easeSlide(t);
         for (let k = 0; k < 3; k++) p[k] = from[i][k] + (to[k] - from[i][k]) * e;
-        const q = p.map((v, k) => v + (r(i, k + 11) - 0.5) * burst * 2);
-        const x = q[0] * Math.cos(a) - q[2] * Math.sin(a), z = q[0] * Math.sin(a) + q[2] * Math.cos(a), s = 3.2 / (3.2 + z);
-        g.fillStyle = `rgba(${190 + (i % 60)},${215 + (i % 40)},255,${Math.max(0.15, 0.6 - z * 0.4)})`;
-        g.fillRect(cx + x * size * s, cy + q[1] * size * s, 1.7 * s, 1.7 * s);
+        const wave = wild * (0.13 * Math.sin(3 * p[0] + time * 1.7) * Math.sin(3 * p[1] - time * 1.3) + 0.08 * Math.sin(5 * p[2] + time * 2.2));
+        // Folds: bunch particles into moving ridges so the surface catches light.
+        const fx = p[0] + 0.07 * Math.sin(11 * p[1] + time * 2), fy = p[1] + 0.07 * Math.sin(11 * p[2] - time * 1.6), fz = p[2] + 0.07 * Math.sin(11 * p[0] + time * 1.3);
+        let x = (fx * cos - fz * sin) * (1 + wave), y = fy * (1 + wave);
+        const z = fx * sin + fz * cos, len = Math.hypot(x, y, z) || 1;
+        for (const [dx, dy, pulse] of reach) {
+          const facing = Math.max(0, (x * dx + y * dy) / (len * Math.hypot(dx, dy)));
+          const pull = facing ** 40 * pulse * wild * 0.75 * r(i, 13);
+          x += x * pull; y += y * pull;
+        }
+        const s = 3.2 / (3.2 + z);
+        let sx = cw / 2 + x * size * s, sy = cy + y * size * s;
+        if (finger) {
+          const near = Math.exp(-((sx - finger.x) ** 2 + (sy - finger.y) ** 2) / (size * size * 0.3)) * r(i, 15);
+          sx += (finger.x - sx) * near; sy += (finger.y - sy) * near;
+        }
+        out[i * 2] = (sx / cw) * 2 - 1; out[i * 2 + 1] = 1 - (sy / ch) * 2;
       }
-      frame = requestAnimationFrame(draw);
+      draw(out, size * 0.14 * res, Math.round(cw * res), Math.round(ch * res));
     };
-    frame = requestAnimationFrame(draw);
+    frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [reduced]);
 
+  const follow = (e) => { const box = canvas.current.getBoundingClientRect(); touch.current = { x: e.clientX - box.left, y: e.clientY - box.top }; };
+  const release = () => { touch.current = null; };
   const slide = slides[index];
   return (
     <section className="stage" aria-label="Project showcase"
-      onPointerDown={(e) => { start.current = e.clientX; }}
-      onPointerUp={(e) => { const dx = e.clientX - start.current; if (Math.abs(dx) > 50) { spin.current += dx / 200; go(dx < 0 ? 1 : -1); } }}>
+      onPointerDown={(e) => { start.current = e.clientX; follow(e); }}
+      onPointerMove={follow} onPointerLeave={release} onPointerCancel={release}
+      onPointerUp={(e) => { release(); const dx = e.clientX - start.current; if (Math.abs(dx) > 50) { spin.current += dx / 200; go(dx < 0 ? 1 : -1); } }}>
       <canvas ref={canvas} aria-hidden="true" style={{ width: "100%", height: "100%" }} />
       <h1 key={slide.title}>{slide.title}</h1>
       <div className="stage-foot">
