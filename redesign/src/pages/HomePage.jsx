@@ -12,6 +12,8 @@ const picks = [
   ["syncral", ["AI-assisted content", "Publishing", "Automation"]]
 ];
 
+const logos = { "dusk-and-dew": "assets/images/dusk-logo.jpg", merit: "assets/images/merit-logo.jpg" };
+
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
   return <motion.span style={{ opacity }}>{children} </motion.span>;
@@ -25,7 +27,7 @@ export default function HomePage() {
   const words = `I’m ${config.name.split(" ")[0]}. I design and build digital products.`.split(" ");
   const src = (value) => `/${value.replace(/^\//, "")}`;
   const work = picks.map(([slug, tags]) => ({ ...data.projects.find((p) => p.slug === slug), tags }));
-  const slides = [{ title: "Built to be used.", text: `${config.name}, designing and building digital products in ${config.location}.` }, ...work.map((p) => ({ title: p.title, text: p.summary }))];
+  const slides = [{ title: "Built to be used.", text: `${config.name}, designing and building digital products in ${config.location}.` }, ...work.map((p) => ({ title: p.title, text: p.summary, logo: logos[p.slug] && src(logos[p.slug]) }))];
 
   return (
     <main>
@@ -38,6 +40,7 @@ export default function HomePage() {
         <h2>Projects &amp; Work.</h2>
         {work.map((p) => (
           <article key={p.slug}>
+            {logos[p.slug] && <img className="product-logo" src={src(logos[p.slug])} alt="" />}
             <h3><Link to={`/project/${p.slug}`}>{p.title}</Link></h3>
             <p>{p.summary}</p>
             <div className="rail">{p.tags.map((tag, i) => <figure key={tag} className={`shot shot-${i % 3}`}><TileArt name={tag} /><figcaption>{tag}</figcaption></figure>)}</div>
