@@ -4,12 +4,8 @@ uniform float time,clock,angle,size,dpr;uniform vec2 view,finger;varying float l
 void main(){
   float t=clamp((clock-fract(seed*7.31)*.45)/1.1,0.,1.),e=t*t*(3.-2.*t);
   vec3 p=mix(a,b,e);
-  vec3 jitter=vec3(sin(seed*91.+time),sin(seed*57.+time*1.3),sin(seed*23.+time*.7));
-  p+=jitter*(.012+sin(3.14159*t)*.45*fract(seed*3.7));
-  // Never at rest: a travelling wave, a twisting current and each dot on its own small orbit.
-  p*=1.+.07*sin(5.*p.y+time*2.6)*sin(4.*p.x-time*1.9);
-  float twist=.22*sin(p.y*2.5+time*1.4);p.xz=mat2(cos(twist),sin(twist),-sin(twist),cos(twist))*p.xz;
-  float o=time*(1.5+fract(seed*13.)*2.5)+seed*40.;p+=vec3(cos(o),sin(o),cos(o*.8))*.035;
+  vec3 jitter=vec3(sin(seed*91.),sin(seed*57.),sin(seed*23.));
+  p+=jitter*sin(3.14159*t)*.45*fract(seed*3.7);
   float x=p.x*cos(angle)-p.z*sin(angle),z=p.x*sin(angle)+p.z*cos(angle),s=3.2/(3.2+z);
   vec2 q=vec2(view.x*.5+x*size*s,view.y*.46+p.y*size*s);
   vec2 d=finger-q;q+=d*exp(-dot(d,d)/(size*size*.25))*fract(seed*5.3);
