@@ -447,4 +447,4 @@ h3 { font-size: 1.35rem; line-height: 1.15; }
 .stage-foot button { border-color: rgba(0,0,0,.3); color: #000; }
 .loader { background: #fff; color: #000; }
 .loader i { background: #000; }
-.product-logo { display: block; width: 56px; height: 56px; border-radius: 14px; object-fit: cover; margin-bottom: 12px; }
+.product-logo { display: block; width: 80px; height: 80px; border-radius: 16px; object-fit: contain; margin-bottom: 12px; }

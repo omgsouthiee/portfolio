@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import logoPoints from "../logoPoints.json";
 import { createParticles } from "./particles";
 
 const N = 40000, TAU = Math.PI * 2;
 const r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
+// A point on a logo: flat, with a little depth so it still reads as an object.
+const logoPoint = (list, i) => { const k = (i % (list.length / 2)) * 2; return [list[k] * 0.00115 + (r(i, 1) - 0.5) * 0.012, list[k + 1] * 0.00115 + (r(i, 2) - 0.5) * 0.012, (r(i, 3) - 0.5) * 0.1]; };
 const shapes = [
   (i) => { const y = 1 - (2 * i) / N, a = i * 2.39996, s = Math.sqrt(1 - y * y); return [Math.cos(a) * s, y, Math.sin(a) * s]; },
-  (i) => { if (i % 4 === 0) { const a = r(i, 1) * Math.PI; return [Math.cos(a) * 0.45, -0.45 - Math.sin(a) * 0.5, (r(i, 2) - 0.5) * 0.1]; }
-    const p = [r(i, 3) * 2 - 1, r(i, 4) * 2 - 1, r(i, 5) * 2 - 1], f = i % 3; p[f] = p[f] > 0 ? 1 : -1; return [p[0] * 0.75, p[1] * 0.65 + 0.2, p[2] * 0.4]; },
-  (i) => { const a = r(i, 1) * TAU, b = r(i, 2) * TAU, R = 0.82 + 0.25 * Math.cos(b); return [R * Math.cos(a), R * Math.sin(a), 0.25 * Math.sin(b)]; },
+  (i) => logoPoint(logoPoints.dusk, i),
+  (i) => logoPoint(logoPoints.merit, i),
   (i) => { const t = i / N, a = t * TAU * 3 + (i % 2) * Math.PI, j = (r(i, 1) - 0.5) * 0.12; return [Math.cos(a) * 0.6 + j, t * 2.3 - 1.15, Math.sin(a) * 0.6 + j]; }
 ];
 
@@ -38,7 +40,8 @@ export default function Stage({ slides, reduced }) {
       }
       cloud.draw({
         time: reduced ? 0 : now / 1000, clock: reduced ? 9 : (now - t0) / 1000,
-        angle: (reduced ? 0.5 : now / 5200) + spin.current,
+        // Logos only sway, so they stay readable; the other shapes turn fully.
+        angle: shown % shapes.length === 1 || shown % shapes.length === 2 ? (reduced ? 0 : Math.sin(now / 2600) * 0.28) : (reduced ? 0.5 : now / 5200) + spin.current,
         size: Math.min(c.clientWidth * 0.36, c.clientHeight * 0.24), finger: touch.current
       });
     };

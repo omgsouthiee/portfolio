@@ -12,7 +12,7 @@ const picks = [
   ["syncral", ["AI-assisted content", "Publishing", "Automation"]]
 ];
 
-const logos = { "dusk-and-dew": "assets/images/dusk-logo.jpg", merit: "assets/images/merit-logo.jpg" };
+const logos = { "dusk-and-dew": "assets/images/dusk-mark.png", merit: "assets/images/merit-logo.jpg" };
 
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
