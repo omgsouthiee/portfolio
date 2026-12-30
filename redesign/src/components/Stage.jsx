@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { easeSlide } from "../motion";
-import { createGel } from "./gel";
+import { createParticles } from "./particles";
 
-const N = 7000, TAU = Math.PI * 2;
+const N = 40000, TAU = Math.PI * 2;
 const r = (i, k) => { const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
 const shapes = [
   (i) => { const y = 1 - (2 * i) / N, a = i * 2.39996, s = Math.sqrt(1 - y * y); return [Math.cos(a) * s, y, Math.sin(a) * s]; },
@@ -24,45 +23,24 @@ export default function Stage({ slides, reduced }) {
   }, [load]);
 
   useEffect(() => {
-    const c = canvas.current, draw = createGel(c);
-    if (!draw) return undefined;
-    const base = Array.from({ length: shapes.length }, (_, k) => Array.from({ length: N }, (__, i) => shapes[k](i)));
-    const pts = base[0].map((p, i) => p.map((v) => v * (reduced ? 1 : 1 + r(i, 9) * 3)));
-    const out = new Float32Array(N * 2);
-    let from = pts.map((p) => [...p]), shown = -1, t0 = 0, frame;
+    const c = canvas.current, cloud = createParticles(c, N);
+    if (!cloud) return undefined;
+    const built = shapes.map((shape) => { const out = new Float32Array(N * 3); for (let i = 0; i < N; i++) out.set(shape(i), i * 3); return out; });
+    let current = reduced ? built[0] : built[0].map((v) => v * (1 + Math.random() * 3));
+    let shown = -1, t0 = 0, frame;
     const tick = (now) => {
       frame = requestAnimationFrame(tick);
       if (c.getBoundingClientRect().bottom < 0) return;
-      if (shown !== target.current) { from = pts.map((p) => [...p]); shown = target.current; t0 = now; }
-      const cw = c.clientWidth, ch = c.clientHeight, res = 0.8;
-      const size = Math.min(cw * 0.34, ch * 0.23), cy = ch * 0.46;
-      const time = reduced ? 0 : now / 1000, a = reduced ? 0.5 : time * 0.19 + spin.current;
-      const cos = Math.cos(a), sin = Math.sin(a), shape = shown % shapes.length, wild = shape === 0 ? 1 : 0.4;
-      const reach = [0, 1, 2].map((k) => { const u = time * (0.5 + k * 0.17) + k * 2.1; return [Math.cos(u), Math.sin(u * 1.3), Math.max(0, Math.sin(u * 1.9))]; });
-      const finger = touch.current;
-      for (let i = 0; i < N; i++) {
-        const p = pts[i], to = base[shape][i];
-        const t = reduced ? 1 : Math.max(0, Math.min(1, (now - t0 - r(i, 7) * 450) / 1100)), e = easeSlide(t);
-        for (let k = 0; k < 3; k++) p[k] = from[i][k] + (to[k] - from[i][k]) * e;
-        const wave = wild * (0.13 * Math.sin(3 * p[0] + time * 1.7) * Math.sin(3 * p[1] - time * 1.3) + 0.08 * Math.sin(5 * p[2] + time * 2.2));
-        // Folds: bunch particles into moving ridges so the surface catches light.
-        const fx = p[0] + 0.07 * Math.sin(11 * p[1] + time * 2), fy = p[1] + 0.07 * Math.sin(11 * p[2] - time * 1.6), fz = p[2] + 0.07 * Math.sin(11 * p[0] + time * 1.3);
-        let x = (fx * cos - fz * sin) * (1 + wave), y = fy * (1 + wave);
-        const z = fx * sin + fz * cos, len = Math.hypot(x, y, z) || 1;
-        for (const [dx, dy, pulse] of reach) {
-          const facing = Math.max(0, (x * dx + y * dy) / (len * Math.hypot(dx, dy)));
-          const pull = facing ** 40 * pulse * wild * 0.75 * r(i, 13);
-          x += x * pull; y += y * pull;
-        }
-        const s = 3.2 / (3.2 + z);
-        let sx = cw / 2 + x * size * s, sy = cy + y * size * s;
-        if (finger) {
-          const near = Math.exp(-((sx - finger.x) ** 2 + (sy - finger.y) ** 2) / (size * size * 0.3)) * r(i, 15);
-          sx += (finger.x - sx) * near; sy += (finger.y - sy) * near;
-        }
-        out[i * 2] = (sx / cw) * 2 - 1; out[i * 2 + 1] = 1 - (sy / ch) * 2;
+      if (shown !== target.current) {
+        shown = target.current; t0 = now;
+        const next = built[shown % built.length];
+        cloud.morph(current, next); current = next;
       }
-      draw(out, size * 0.14 * res, Math.round(cw * res), Math.round(ch * res));
+      cloud.draw({
+        time: reduced ? 0 : now / 1000, clock: reduced ? 9 : (now - t0) / 1000,
+        angle: (reduced ? 0.5 : now / 5200) + spin.current,
+        size: Math.min(c.clientWidth * 0.36, c.clientHeight * 0.24), finger: touch.current
+      });
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
