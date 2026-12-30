@@ -57,7 +57,7 @@ export default function Stage({ slides, reduced }) {
     <section className="stage" aria-label="Project showcase"
       onPointerDown={(e) => { start.current = e.clientX; }}
       onPointerUp={(e) => { const dx = e.clientX - start.current; if (Math.abs(dx) > 50) { spin.current += dx / 200; go(dx < 0 ? 1 : -1); } }}>
-      <canvas ref={canvas} aria-hidden="true" />
+      <canvas ref={canvas} aria-hidden="true" style={{ width: "100%", height: "100%" }} />
       <h1 key={slide.title}>{slide.title}</h1>
       <div className="stage-foot">
         <p>{slide.text}</p>
