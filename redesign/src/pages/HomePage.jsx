@@ -12,7 +12,7 @@ const picks = [
   ["syncral", ["AI-assisted content", "Publishing", "Automation"]]
 ];
 
-const logos = { "dusk-and-dew": "assets/images/dusk-mark.png", merit: "assets/images/merit-logo.jpg" };
+const logos = { "dusk-and-dew": "assets/images/dusk-mark.png", merit: "assets/images/merit-logo.jpg", syncral: "assets/images/syncral-mark.png" };
 
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
@@ -27,7 +27,7 @@ export default function HomePage() {
   const words = `I’m ${config.name.split(" ")[0]}. I design and build digital products.`.split(" ");
   const src = (value) => `/${value.replace(/^\//, "")}`;
   const work = picks.map(([slug, tags]) => ({ ...data.projects.find((p) => p.slug === slug), tags }));
-  const slides = [{ title: "Built to be used.", text: `${config.name}, designing and building digital products in ${config.location}.` }, ...work.map((p) => ({ title: p.title, text: p.summary, logo: logos[p.slug] && src(logos[p.slug]) }))];
+  const slides = [{ title: "Built to be used.", text: `${config.name}, designing and building digital products in ${config.location}.` }, ...work.filter((p) => p.slug !== "syncral").map((p) => ({ title: p.title, text: p.summary, logo: logos[p.slug] && src(logos[p.slug]) })), { title: "Web development", text: "Websites and full-stack apps, from the first screen to deployment." }];
 
   return (
     <main>

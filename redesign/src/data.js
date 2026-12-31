@@ -229,8 +229,8 @@ export const data = {
       ]
     },
     {
-      "slug": "syncral-engine-2",
-      "title": "SYNCRAL — Engine 2",
+      "slug": "syncral-documentaries",
+      "title": "SYNCRAL — Documentaries",
       "categories": [
         "ai",
         "software"
@@ -259,7 +259,7 @@ export const data = {
       ],
       "challenges": "Dependency troubleshooting across the stack, build and regression testing, keeping voiceover quality acceptable, and synchronizing generated audio with on-screen text.",
       "results": [
-        "Engine 2 development advancing the Syncral pipeline",
+        "Documentaries development advancing the Syncral pipeline",
         "Build and regression testing established"
       ],
       "statusNote": "In progress. Core pipeline components are being integrated; full production reliability is not yet claimed.",

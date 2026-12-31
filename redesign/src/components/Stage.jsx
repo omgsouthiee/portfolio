@@ -10,7 +10,7 @@ const shapes = [
   (i) => { const y = 1 - (2 * i) / N, a = i * 2.39996, s = Math.sqrt(1 - y * y); return [Math.cos(a) * s, y, Math.sin(a) * s]; },
   (i) => logoPoint(logoPoints.dusk, i),
   (i) => logoPoint(logoPoints.merit, i),
-  (i) => { const t = i / N, a = t * TAU * 3 + (i % 2) * Math.PI, j = (r(i, 1) - 0.5) * 0.12; return [Math.cos(a) * 0.6 + j, t * 2.3 - 1.15, Math.sin(a) * 0.6 + j]; }
+  (i) => logoPoint(logoPoints.web, i)
 ];
 
 export default function Stage({ slides, reduced }) {
@@ -41,7 +41,7 @@ export default function Stage({ slides, reduced }) {
       cloud.draw({
         time: reduced ? 0 : now / 1000, clock: reduced ? 9 : (now - t0) / 1000,
         // Logos only sway, so they stay readable; the other shapes turn fully.
-        angle: shown % shapes.length === 1 || shown % shapes.length === 2 ? (reduced ? 0 : Math.sin(now / 2600) * 0.28) : (reduced ? 0.5 : now / 5200) + spin.current,
+        angle: shown % shapes.length !== 0 ? (reduced ? 0 : Math.sin(now / 2600) * 0.28) : (reduced ? 0.5 : now / 5200) + spin.current,
         size: Math.min(c.clientWidth * 0.36, c.clientHeight * 0.24), finger: touch.current
       });
     };

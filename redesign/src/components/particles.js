@@ -6,6 +6,8 @@ void main(){
   vec3 p=mix(a,b,e);
   vec3 jitter=vec3(sin(seed*91.),sin(seed*57.),sin(seed*23.));
   p+=jitter*sin(3.14159*t)*.45*fract(seed*3.7);
+  // A slight liquid drift: neighbouring dots move together.
+  p.xy+=.011*vec2(sin(3.*p.y+time*1.3),sin(3.*p.x-time*1.1));p.z+=.02*sin(2.5*(p.x+p.y)+time);
   float x=p.x*cos(angle)-p.z*sin(angle),z=p.x*sin(angle)+p.z*cos(angle),s=3.2/(3.2+z);
   vec2 q=vec2(view.x*.5+x*size*s,view.y*.46+p.y*size*s);
   vec2 d=finger-q;q+=d*exp(-dot(d,d)/(size*size*.25))*fract(seed*5.3);
